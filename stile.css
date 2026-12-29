@@ -173,11 +173,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:22px 60px;justify-content:space-betwe
 /* animazioni */
 .cola{position:absolute;left:0;top:-1px;width:100%;height:320px;overflow:visible;pointer-events:none;color:var(--t)}.cola path{fill:var(--t);transition:fill .5s}.cola .luce{fill:none;stroke:#ffffff70;stroke-width:3.5;stroke-linecap:round}
 #rituali{position:relative;padding-top:clamp(230px,27vw,360px)}#rituali .in{position:relative}#sfondi div::after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,var(--b))}
-#smalto{position:relative;overflow:hidden}#tenda{position:absolute;inset:0;z-index:4;background:var(--t);transform:translateY(calc(-100% - 260px));pointer-events:none}#tenda .cola{top:calc(100% - 10px)}
+#smalto{position:relative;overflow:hidden;overflow:clip}#tenda{position:absolute;inset:0;z-index:4;background:var(--t);transform:translateY(calc(-100% - 260px));pointer-events:none}#tenda .cola{top:calc(100% - 10px)}
 #parole span{opacity:0;transform:translateY(38%) scaleY(1.5);transform-origin:50% 100%}#parole .su span{opacity:1;transform:none;transition:opacity .6s calc(var(--k)*70ms),transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--k)*70ms)}
 .par{display:inline-block;overflow:clip;overflow-clip-margin:.12em;vertical-align:bottom;padding-bottom:.08em}.par>span{display:inline-block}.sale .par>span{transform:translateY(115%) rotate(5deg);transform-origin:0 100%}.sale.visto .par>span{transform:none;transition:transform 1s cubic-bezier(.16,1,.3,1) calc(var(--k)*75ms)}
 .entra{opacity:0;transform:translateY(70px)}.entra.visto{opacity:1;transform:none;transition:opacity .7s calc(var(--k)*80ms),transform 1s cubic-bezier(.16,1,.3,1) calc(var(--k)*80ms)}
-tr.entra{transform:translateX(-40px)}.tinte .entra{transform:scale(0)}.tinte .entra.visto{transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
+tr.entra{transform:translateX(-40px)}.tinte .entra{transform:scale(0)}.tinte .entra.visto{transform:none;transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
 .voce{animation:riga .7s cubic-bezier(.16,1,.3,1) both}.voce:nth-child(2){animation-delay:.07s}.voce:nth-child(3){animation-delay:.14s}.voce:nth-child(4){animation-delay:.21s}@keyframes riga{from{opacity:0;transform:translateX(60px)}}
 #carta{will-change:transform}
 @media(prefers-reduced-motion:reduce){#parole span{opacity:1;transform:none}}
