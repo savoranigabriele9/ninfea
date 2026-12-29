@@ -163,20 +163,22 @@ const pronto=f=>{const n=performance.now();if(f.v.readyState<2||f.v.seeking)retu
 const scaricato=v=>{const t=Math.min(v.currentTime+.3,(v.duration||0)-.05);for(let i=0;i<v.buffered.length;i++)if(v.buffered.start(i)<=t&&v.buffered.end(i)>=t)return true;return false};
 const avvia=f=>{const n=performance.now(),v=f.v;if(v.seeking&&n-f.s<300)return;if(v.paused){if(n-f.p>350){f.p=n;v.play().catch(()=>{})}f.c=-1;return}
  if(v.currentTime!==f.c){f.c=v.currentTime;f.b=n;if(f.w&&n-f.r>3000)f.w=0}else if(n-f.b>700+900*f.w&&scaricato(v)){f.b=f.r=n;f.p=0;if(f.w++%2)v.load();else v.pause()}},ferma=f=>{if(f){f.c=-1;if(!f.v.paused)f.v.pause()}},salta=(f,t)=>{f.nuovo=false;f.s=performance.now();try{f.v.currentTime=t%(f.v.duration||4.8)}catch{}};
-const accendi=i=>{if(gl&&!film[i])film[i]=nuovoFilm(`video/${FOTO[i]}-gira.mp4`)};
+const accendi=i=>{if(gl&&!film[i])film[i]=nuovoFilm(`video/${FOTO[i]}-gira.mp4?v=2`)};
 FOTO.forEach((f,i)=>{const m=new Image;m.onload=()=>{if(!film[i]?.va)ctx[i].drawImage(m,0,0,ctx[i].canvas.width,ctx[i].canvas.width)};m.src=`img/${f}.webp`});
 // nella griglia un solo filmato contiene tutti e quattro i prodotti
 let gri=null,inVista=false;const MC=gl?CASE.map(im=>{const c=document.createElement('canvas');c.width=c.height=400;c.className='giro';im.after(c);return c.getContext('2d')}):[];
-if(gl)new IntersectionObserver(e=>{inVista=e[0].isIntersecting;if(inVista)gri??=nuovoFilm('video/griglia.mp4');else ferma(gri)},{rootMargin:'300px'}).observe($('griglia'));
+if(gl)new IntersectionObserver(e=>{inVista=e[0].isIntersecting;if(inVista)gri??=nuovoFilm('video/griglia.mp4?v=2')},{rootMargin:'300px'}).observe($('griglia'));
 // al primo tocco i filmati ripartono anche se il telefono li teneva fermi
 for(const ev of['touchend','click'])addEventListener(ev,()=>{const f=fonte?gri:film[mo(Math.round(meta),N)];if(f&&f.v.paused)f.v.play().catch(()=>{});for(const g of[...film,gri])if(g)g.p=0},{passive:true});
+// chi risale trova i liquidi gia' in movimento: i filmati ripartono al primo gesto verso l'alto, ovunque sia
+let alterna=0,turno=0,yPrima=0,risale=-1e9,su=false;
 // un filmato grande alla volta: durante la discesa il suo, dall'arrivo in poi quello della griglia, sempre allo stesso punto del giro
 const proietta=(i0,atterra)=>{const F=film[i0];
- if(gri&&inVista&&(fonte||qs>.8)){if(!gri.insieme&&gri.v.readyState>0){gri.insieme=true;if(F&&!F.v.paused)salta(gri,F.v.currentTime+.08)}avvia(gri);
-  if(pronto(gri)&&carico(gri,1)){for(let i=0;i<N;i++)stampa(i,MC[i],LC,1);if(!gri.va){gri.va=true;CARTE.forEach(c=>c.classList.add('viva'))}if(!fonte&&qs>.86){fonte=1;ponte=false}if(fonte&&!atterra)stampa(i0,ctx[i0],LATO,1)}}
+ if(gri&&(fonte||inVista&&qs>(prova&&!alta?.8:.02))){if(!gri.insieme&&gri.v.readyState>0){gri.insieme=true;if(F&&!F.v.paused)salta(gri,F.v.currentTime+.08)}avvia(gri);
+  if((fonte||qs>.18)&&pronto(gri)&&(fonte||qs>.8||fatica<.021||scarto<.004||(turno^=1))&&carico(gri,1)){for(let i=0;i<N;i++)if(i!==i0||qs>.8)stampa(i,MC[i],LC,1);if(!gri.va){gri.va=true;CARTE.forEach(c=>c.classList.add('viva'))}if(!fonte&&qs>.86){fonte=1;ponte=false}if(fonte&&!atterra)stampa(i0,ctx[i0],LATO,1)}}
  else if(gri&&!fonte){ferma(gri);gri.insieme=false}
- if(fonte&&F){if(qs<.74){if(!ponte){ponte=true;salta(F,gri.v.currentTime+.1)}avvia(F);if(pronto(F)&&carico(F,0)){stampa(i0,ctx[i0],LATO,0);F.va=true;fonte=0;ponte=false}}else{ponte=false;ferma(F)}}};
-let alterna=0;const mostraFilm=(i,vista)=>{const f=film[i];if(!f)return;if(!vista){ferma(f);return}avvia(f);if(pronto(f)&&(fatica<.021||scarto<.004||qs===0||(alterna^=1))&&carico(f,0)){stampa(i,ctx[i],LATO,0);f.va=true}};
+ if(fonte&&F){if(qs<.74||su){if(!ponte){ponte=true;salta(F,gri.v.currentTime+.1)}avvia(F);if(qs<.74&&pronto(F)&&carico(F,0)){stampa(i0,ctx[i0],LATO,0);F.va=true;fonte=0;ponte=false}}else{ponte=false;ferma(F)}}};
+const mostraFilm=(i,vista)=>{const f=film[i];if(!f)return;if(!vista){ferma(f);return}avvia(f);if(pronto(f)&&(fatica<.021||scarto<.004||qs===0||(alterna^=1))&&carico(f,0)){stampa(i,ctx[i],LATO,0);f.va=true}};
 // ===== colate: gocce che scendono dal bordo di una sezione =====
 const COL=Array.from({length:26},(_,k)=>{const q=n=>{const x=Math.sin(k*127.1+n*311.7)*43758.5;return x-Math.floor(x)};return{c:(k+.5+(q(1)-.5)*.5),r:.20+q(2)*.17,l:q(3)**1.5,v:.6+q(4)*.8}});
 const cola=(svg,W,alt,passo)=>{const n=Math.min(26,Math.ceil(W/passo));let d=`M0 -2V10`,g='';for(let k=0;k<n;k++){const o=COL[k],r=o.r*passo,c=o.c*W/n,L=10+r*1.2+alt*o.l*Math.min(1,o.v),f=r*.75;d+=`L${c-r-f} 10Q${c-r} 10 ${c-r} ${10+f}V${L}A${r} ${r} 0 0 0 ${c+r} ${L}V${10+f}Q${c+r} 10 ${c+r+f} 10`;if(L>10+f+r)g+=`M${c-r*.45} ${10+f}V${L}`}svg.children[0].setAttribute('d',d+`L${W} 10V-2Z`);svg.children[1].setAttribute('d',g)};
@@ -191,7 +193,8 @@ const vai=n=>{meta=n;mosso=performance.now();const i=mo(Math.round(n),N);accendi
 // ===== ogni istante =====
 const giro=t=>{requestAnimationFrame(giro);const vero=lim((t-ult)/1000,0,.25),dt=Math.min(.04,vero);ult=t;fatica+=(vero-fatica)*.07;scarto+=(Math.abs(vero-fatica)-scarto)*.07;
  const y=Math.max(0,scrollY),i0=mo(Math.round(meta),N),c=ca[i0],arrivo=Math.max(60,c.y-H*.62),q=lim(y/arrivo,0,1);
- if(y>arrivo+H*1.6){qs=1;primo=false;film.forEach(ferma);return}
+ if(y<yPrima-.5)risale=t;else if(y>yPrima+.5)risale=-1e9;yPrima=y;su=t-risale<4000;
+ if(y>arrivo+H*(su?2.6:1.7)){qs=1;primo=false;if(su&&gri){const F=film[i0];if(F&&fonte&&!ponte){ponte=true;salta(F,gri.v.currentTime)}avvia(gri);if(F)avvia(F)}else{ponte=false;film.forEach(ferma);ferma(gri)}return}
  // se il telefono resta indietro provo una resa piu' leggera: se non cambia nulla (risparmio energetico) torno a quella nitida
  if(prova<2&&t>3000){lenti=prova||fatica>.026?lenti+vero:0;if(lenti>1.4){lenti=0;if(!prova){prova=1;prima=fatica;alta=false;misura()}else{prova=2;if(fatica>prima*.85){alta=true;misura()}}}}
  if(primo){primo=false;qs=q}qs+=(q-qs)*(calmo?1:1-Math.exp(-vero*(12+26*Math.abs(q-qs)+(q>=1?6:0))));if(Math.abs(q-qs)<.0008)qs=q;
