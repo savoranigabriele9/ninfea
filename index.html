@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Ninfea, estetica e rituali</title>
+<meta name="claude:search" content="Sito di esempio di fascia alta per un centro estetico. Una ninfea sboccia sull'acqua mentre si scorre, poi trattamenti con listino, prova dello smalto, prenotazione con totale, buono regalo da personalizzare, domande e orari. Colori verde acqua profondo e rosa petalo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Centro estetico su appuntamento: viso, mani e piedi, epilazione e corpo. Componi il tuo rituale e vedi subito tempo e prezzo.">
+<meta name="theme-color" content="#04201c">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Ninfea, estetica e rituali">
+<meta property="og:description" content="Sito di esempio per centri estetici: componi il rituale, prova lo smalto, crea il buono regalo.">
+<meta property="og:url" content="https://savoranigabriele9.github.io/ninfea/"><meta property="og:image" content="https://savoranigabriele9.github.io/ninfea/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cg fill='%23f4b3bb'%3E%3Cpath d='M32 12q9 14 0 34-9-20 0-34z'/%3E%3Cpath d='M12 24q16 4 19 23Q13 42 12 24z'/%3E%3Cpath d='M52 24q-16 4-19 23 18-5 19-23z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="font/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div class="avviso">Sito di esempio: centro, persone, indirizzo e prezzi sono inventati.</div>
+<header><a href="#inizio">Ninfea</a>
+<nav id="voci" aria-label="Menu"><a href="#rituali">Trattamenti</a><a href="#smalto">Smalti</a><a href="#percorsi">Percorsi</a><a href="#buono">Buono regalo</a><a href="#metodo">Come lavoriamo</a><a href="#dove">Orari</a></nav>
+<a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><button id="menu" type="button" aria-expanded="false" aria-controls="voci"><i></i>Menu</button></header>
+<main>
+<section class="sboccio" id="inizio"><div class="scena"><canvas id="fiore" role="img" aria-label="Una ninfea rosa che sboccia sull'acqua scura"></canvas>
+<div class="frase"><h1>Ninfea</h1><p>Estetica e rituali, su appuntamento.</p><div class="fila solotel"><a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><a class="btn vuoto" href="#rituali">Trattamenti</a></div></div>
+<div class="frase"><h2>Prenditi il tempo di sbocciare</h2><p>Una persona alla volta, senza fretta e senza telefoni che squillano.</p></div>
+<div class="frase"><h2>Componi il tuo rituale</h2><p>Scegli i trattamenti e vedi subito quanto dura e quanto costa.</p><div class="fila"><a class="btn" href="#rituali">Guarda i trattamenti</a><a class="btn vuoto" data-prenota target="_blank" href="prenota.html">Prenota</a></div></div>
+</div></section>
+<section id="rituali" aria-label="Trattamenti"></section>
+<section class="sez" id="consiglio"><div class="in" id="quiz" aria-live="polite"></div></section>
+<section class="sez" id="smalto"><div class="in"><div class="testo"><h2>Di che colore ti senti?</h2><p>Tocca una tinta e guardala dal vero. Se ti convince la teniamo pronta per te.</p><div class="tinte" id="tinte" role="group" aria-label="Colori dello smalto"></div><div id="tinta" aria-live="polite"></div><div><button class="btn" id="tieni" type="button">Aggiungi questo colore</button></div></div><canvas id="boccetta" width="960" height="1200" role="img" aria-label="Boccetta di smalto nel colore scelto"></canvas></div></section>
+<section class="pacchi" id="percorsi" aria-label="Percorsi"></section>
+<section class="sez" id="buono"><div class="in"><div class="testo"><h2>Un regalo che profuma di calma</h2><p>Scrivi i nomi e guarda il buono prendere forma. Poi lo scarichi, o ce lo mandi e lo prepariamo stampato.</p>
+<div class="importi" id="importi" role="group" aria-label="Valore del buono"></div><label for="per">Per<input id="per" maxlength="24" value="Marta" autocomplete="off"></label><label for="da">Da<input id="da" maxlength="24" value="Le tue amiche" autocomplete="off"></label><label for="dedica">Dedica<input id="dedica" maxlength="46" value="Un'ora solo per te" autocomplete="off"></label>
+<div class="fila"><button class="btn" id="scarica" type="button">Scarica il buono</button><a class="btn vuoto" id="chiedi" target="_blank" rel="noopener" href="https://wa.me/">Chiedilo su WhatsApp</a></div></div><canvas id="carta" width="1600" height="1000" role="img" aria-label="Anteprima del buono regalo"></canvas></div></section>
+<section class="sez" id="metodo"><div class="in"><div class="apre"><h2>Come lavoriamo</h2></div><ul class="passi"><li><h3>Prima parliamo</h3><p>Dieci minuti per capire la tua pelle, le allergie e cosa ti aspetti. Se un trattamento non fa per te, te lo diciamo.</p></li><li><h3>Tutto pulito</h3><p>Strumenti sterilizzati e imbustati, aperti davanti a te. Quello che si può usare una volta sola si butta.</p></li><li><h3>Una cabina, una persona</h3><p>Tra un appuntamento e l'altro lasciamo un quarto d'ora. Non trovi la fila e non ti mettiamo fretta.</p></li><li><h3>Il dopo</h3><p>Esci con due consigli semplici da seguire a casa, e un messaggio per sapere come va.</p></li></ul></div></section>
+<section class="sez"><div class="in due"><div><h2>Domande frequenti</h2></div><div>
+<details open><summary>Posso spostare l'appuntamento?</summary><p>Sì, basta un messaggio entro il giorno prima. Troviamo insieme un altro orario.</p></details><details><summary>Quanto dura il semipermanente?</summary><p>Di solito due o tre settimane. Dipende da come cresce l'unghia e da quanto usi le mani.</p></details><details><summary>Sono incinta, cosa posso fare?</summary><p>Dillo quando prenoti: alcuni trattamenti si adattano, altri è meglio rimandarli. Se hai dubbi chiedi prima al tuo medico.</p></details><details><summary>Come si paga?</summary><p>In contanti, con carta o con il telefono. Il buono regalo vale sei mesi.</p></details><details><summary>Fate trattamenti anche per uomini?</summary><p>Certo: viso, mani, epilazione e massaggi.</p></details></div></div></section>
+<section class="sez" id="dove"><div class="in due"><div><h2>Orari</h2><p id="stato" style="margin-top:18px;font-weight:600"></p><table id="orari"></table></div><div class="dove"><h2>Ti aspettiamo</h2><p style="font-size:20px">Viale delle Magnolie 8, primo piano con ascensore</p><p>Parcheggio nel cortile. Suona "Ninfea" e sali: la tisana è già calda.</p><div><a class="btn" style="background:var(--ink);color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text=Ciao%20Ninfea!%20Vorrei%20un'informazione.">Scrivici su WhatsApp</a></div></div></div></section>
+</main>
+<footer><div class="in"><strong>Ninfea</strong><p>Questo sito non usa cookie.<br>© 2026 Ninfea. Sito creato da StudioSitiWeb</p></div></footer>
+<div id="barra"><span id="barraT"></span><a class="btn" data-prenota target="_blank" href="prenota.html">Continua</a></div>
+<script src="dati.js"></script>
+<script>
+{
+const FILM=[['viso','#dfc1b9','#2b1512'],['goccia','#d9ccc7','#33101a'],['cera','#e2b27c','#331a04'],['corpo','#0f4438','#ffffff']];
+const S={sel:new Map(),tinta:0,colore:null,importo:60};
+$('rituali').innerHTML=RITI.map((r,i)=>`<article class="mondo" style="--b:${FILM[i][1]};--c:${FILM[i][2]}"><div class="film"><video muted loop playsinline preload="none" poster="video/${FILM[i][0]}.jpg" src="video/${FILM[i][0]}.mp4" aria-label="${r[3]}"></video></div><div class="dentro"><h2>${r[1]}</h2><p>${r[2]}</p><div>${r[4].map((v,j)=>`<button type="button" class="voce" data-k="${i}-${j}" aria-pressed="false"><div><b>${v[0]}</b><small>${dur(v[1])}</small></div><span>${eur(v[2])}</span><i aria-hidden="true"></i></button>`).join('')}</div></div></article>`).join('');
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,occhioV=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting&&!calmo)e.target.play().catch(()=>{});else e.target.pause()}),{rootMargin:'15%'});document.querySelectorAll('video').forEach(v=>occhioV.observe(v));
+// ===== percorsi =====
+const PACCHI=[['Sposa','#0b2925','#fff',['Otto settimane prima, analisi della pelle','Tre rituali viso','Prova dello smalto','Il giorno prima: mani, piedi e massaggio'],290],['Pelle nuova','#f4b3bb','#0b2925',['Un incontro ogni due settimane','Quattro trattamenti viso','Scheda con i consigli per casa','Un controllo dopo un mese'],190],['Mani sempre pronte','#e2b27c','#331a04',['Un semipermanente ogni tre settimane','Quattro appuntamenti già fissati','Una riparazione compresa','Il colore lo cambi quando vuoi'],120]];
+$('percorsi').innerHTML=PACCHI.map(p=>`<article style="background:${p[1]};color:${p[2]}"><h3>${p[0]}</h3><ol>${p[3].map(x=>`<li>${x}</li>`).join('')}</ol><div class="cifra">${eur(p[4])}</div><div><a class="btn vuoto" target="_blank" rel="noopener" href="${wa(`Ciao Ninfea! Vorrei informazioni sul percorso ${p[0]} (${eur(p[4])}).`)}">Chiedi informazioni</a></div></article>`).join('');
+// ===== rituale =====
+const conti=()=>contoDi(S.sel.values());
+const cambia=k=>{const[i,j]=k.split('-');S.sel.has(k)?S.sel.delete(k):S.sel.set(k,RITI[i][4][j]);if(k==='1-1'&&!S.sel.has(k))S.colore=null;disegna()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)cambia(b.dataset.k)});
+function disegna(){
+ for(const b of document.querySelectorAll('.voce'))b.setAttribute('aria-pressed',S.sel.has(b.dataset.k));
+ const c=conti(),n=S.sel.size,u=indirizzo([...S.sel.keys()],S.colore);for(const a of document.querySelectorAll('[data-prenota]'))a.href=u;
+ $('barraT').textContent=n?`${n} ${n===1?'trattamento':'trattamenti'}, ${eur(c.t)}`:'';$('barra').classList.toggle('su',n>0)}
+// ===== da dove comincio =====
+const DOM=[['Da dove comincio?',['Voglio staccare la testa','Voglio una pelle più bella','Voglio mani curate','Ho un evento']],['Quanto tempo hai?',['Un\'ora','Due ore','Tutto il pomeriggio']],['La tua pelle si arrossa facilmente?',['Sì, spesso','No, quasi mai']]],VIA=[['3-0','0-2','3-1'],['0-0','0-2','3-2'],['1-1','1-3','0-2'],['0-1','1-1','3-0','0-3']];let R=[];
+const quiz=()=>{const q=R.length,pt='<div class="punti" aria-hidden="true">'+DOM.map((_,i)=>`<i class="${i<=q?'si':''}"></i>`).join('')+'</div>';if(q<3){$('quiz').innerHTML=pt+`<h2>${DOM[q][0]}</h2><div class="risp">${DOM[q][1].map((x,i)=>`<button type="button" data-r="${i}">${x}</button>`).join('')}</div>`;return}
+ let t=[65,125,250][R[1]],l=[];for(let k of VIA[R[0]]){if(!R[2]&&k==='0-0')k='0-1';if(!R[2]&&k==='3-2')k='3-0';const[i,j]=k.split('-'),v=RITI[i][4][j];if(!l.includes(k)&&v[1]<=t){l.push(k);t-=v[1]}}
+ $('quiz').innerHTML=`<div class="esito"><h2>Ecco il tuo inizio</h2><ul>${l.map(k=>{const[i,j]=k.split('-'),v=RITI[i][4][j];return`<li><span>${v[0]}</span><span>${dur(v[1])}, ${eur(v[2])}</span></li>`}).join('')}</ul><div class="fila"><a class="btn scuro" target="_blank" href="${indirizzo([...new Set([...S.sel.keys(),...l])],S.colore)}">Prenota questo rituale</a><button class="btn vuoto" type="button" data-rifai>Rifai le domande</button></div></div>`};
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){R.push(+b.dataset.r);quiz()}else{R=[];quiz()}});quiz();
+// ===== smalto: la foto neutra si tinge punto per punto =====
+const carica=u=>new Promise((k,n)=>{const i=new Image;i.onload=()=>k(i);i.onerror=n;i.src=u});
+let base=null,masc=null;const bc=$('boccetta').getContext('2d',{willReadFrequently:true});
+// colore vero: luce riflessa (versione nera) + luce diffusa (versione bianca) moltiplicata per la tinta
+let nera=null;const LIN=Float32Array.from({length:256},(_,i)=>(i/255)**2.2);
+const tingi=()=>{if(!base)return;const h=TINTE[S.tinta][1],col=[1,3,5].map(i=>LIN[parseInt(h.slice(i,i+2),16)]/.81),o=bc.createImageData(960,1200),a=base.data,b=nera.data,m=masc.data,r=o.data;for(let i=0;i<a.length;i+=4){const k=m[i]/255;for(let c=0;c<3;c++){if(k<.01){r[i+c]=a[i+c];continue}const B=LIN[b[i+c]],v=255*Math.min(1,B+Math.max(0,LIN[a[i+c]]-B)*col[c])**(1/2.2);r[i+c]=a[i+c]*(1-k)+v*k}r[i+3]=255}bc.putImageData(o,0,0)};
+$('tinte').innerHTML=TINTE.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${t[0]}" style="background:${t[1]}"></button>`).join('');
+const scegli=i=>{S.tinta=i;$('tinta').textContent=TINTE[i][0];for(const b of $('tinte').children)b.setAttribute('aria-pressed',+b.dataset.i===i);tingi()};
+$('tinte').addEventListener('click',e=>{const b=e.target.closest('button');if(b)scegli(+b.dataset.i)});
+$('tieni').addEventListener('click',()=>{S.colore=S.tinta;S.sel.set('1-1',RITI[1][4][1]);disegna();$('tieni').textContent='Aggiunto al rituale';setTimeout(()=>$('tieni').textContent='Aggiungi questo colore',2200)});
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();Promise.all([carica('img/mani-neutra.webp'),carica('img/mani-maschera.png'),carica('img/mani-nera.webp')]).then(([a,b,n])=>{bc.drawImage(n,0,0,960,1200);nera=bc.getImageData(0,0,960,1200);bc.drawImage(a,0,0,960,1200);base=bc.getImageData(0,0,960,1200);bc.drawImage(b,0,0,960,1200);masc=bc.getImageData(0,0,960,1200);tingi()}).catch(()=>{})},{rootMargin:'900px'}).observe($('smalto'));
+scegli(0);
+// ===== buono regalo =====
+const kc=$('carta').getContext('2d');let sf=null;
+const adatta=(t,f,max,p)=>{let s=p;do{kc.font=s+'px '+f;s-=3}while(kc.measureText(t).width>max&&s>24)};
+const carta=()=>{const c=kc;c.fillStyle='#04201c';c.fillRect(0,0,1600,1000);if(sf)c.drawImage(sf,0,0,1600,1000);const g=c.createLinearGradient(0,0,1000,0);g.addColorStop(0,'#04201cf2');g.addColorStop(1,'#04201c00');c.fillStyle=g;c.fillRect(0,0,1600,1000);c.fillStyle='#fff';c.textBaseline='alphabetic';c.font='64px Ninfeo,serif';c.fillText('Ninfea',90,140);adatta($('per').value||'…','Ninfeo,serif',860,170);c.fillText($('per').value||'…',86,470);c.font='400 42px Sans,sans-serif';c.fillText($('dedica').value,90,560);c.fillText('Da '+($('da').value||'…'),90,870);c.fillStyle='#f4b3bb';c.font='110px Ninfeo,serif';c.textAlign='right';c.fillText(S.importo+' €',1510,880);c.textAlign='left'};
+const VAL=[40,60,100,150];const importi=()=>{$('importi').innerHTML=VAL.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===S.importo}">${v} €</button>`).join('');$('chiedi').href=wa(`Ciao Ninfea! Vorrei un buono regalo da ${S.importo} € per ${$('per').value||'…'}, da parte di ${$('da').value||'…'}. Dedica: ${$('dedica').value}`);carta()};
+$('importi').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.importo=+b.dataset.v;importi()}});for(const i of['per','da','dedica'])$(i).addEventListener('input',importi);
+$('scarica').addEventListener('click',()=>$('carta').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='buono-ninfea.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png'));
+$('chiedi').style.color='inherit';importi();document.fonts?.ready.then(carta);carica('img/ninfea.webp').then(i=>{sf=i;carta()}).catch(()=>{});
+// ===== orari =====
+{const o=new Date,g=o.getDay(),h=o.getHours()+o.getMinutes()/60,f=ORARI[g];$('orari').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===g?'oggi':''}"><td>${GG[i]}</td><td>${ORARI[i]?ORARI[i].map(x=>x+':00').join(' – '):'Chiuso'}</td></tr>`).join('');if(f&&h>=f[0]&&h<f[1])$('stato').textContent=`Adesso siamo aperte, fino alle ${f[1]}:00.`;else{let n=f&&h<f[0]?0:1;while(!ORARI[(g+n)%7])n++;$('stato').textContent=`Adesso siamo chiuse. Riapriamo ${n===0?'oggi':n===1?'domani':GG[(g+n)%7].toLowerCase()} alle ${ORARI[(g+n)%7][0]}:00.`}}
+// ===== menù =====
+const menu=$('menu'),voci=$('voci'),apri=v=>{voci.classList.toggle('aperto',v);menu.setAttribute('aria-expanded',v)};
+menu.addEventListener('click',()=>apri(!voci.classList.contains('aperto')));voci.addEventListener('click',e=>e.target.closest('a')&&apri(false));document.addEventListener('click',e=>!e.target.closest('header')&&apri(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&voci.classList.contains('aperto')){apri(false);menu.focus()}});
+// ===== fioritura legata allo scorrimento =====
+const N=95,cv=$('fiore'),fermo=calmo,sez=document.querySelector('.sboccio'),scn=cv.parentElement,fr=[...document.querySelectorAll('.frase')],vetro=document.createElement('canvas'),gl=vetro.getContext('webgl',{alpha:false}),x=cv.getContext('2d',{alpha:false});let dir=null,F=[],B=new Map(),attesa=new Set(),ora=0,prima=0,mis=[1,1,0,0],dim=[0,0],larg=0,alt=0,onde=[],loc={},tex=[],su=[-1,-1];
+if(gl){const sh=(t,c)=>{const q=gl.createShader(t);gl.shaderSource(q,c);gl.compileShader(q);return q},prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D t0,t1;uniform float f;uniform vec2 s,o;uniform float a;uniform vec3 w[8];void main(){vec2 d=vec2(0.);float l=0.;for(int i=0;i<8;i++){float e=w[i].z;if(e<0.)continue;vec2 q=vec2((v.x-w[i].x)*a,(v.y-w[i].y)*2.1);float r=length(q)+.0001,g=sin(r*46.-e*9.)*exp(-r*4.5)*exp(-e*1.25)*smoothstep(e*.42+.05,e*.42-.06,r);d+=q/r*g;l+=g;}float m=smoothstep(.62,.30,v.y);vec2 u=vec2(v.x,1.-v.y)*s+o+vec2(d.x,-d.y)*.010*m;gl_FragColor=vec4(mix(texture2D(t0,u).rgb,texture2D(t1,u).rgb,f)+l*.07*m*vec3(.75,1.,.92),1.);}`));gl.linkProgram(prog);gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const ap=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);for(const n of['t0','t1','f','s','o','a','w'])loc[n]=gl.getUniformLocation(prog,n);
+for(const k of[0,1]){tex[k]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,tex[k]);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b)}}
+const solo=matchMedia('(max-width:940px)');let ult=0,auto=0,via=0,pronti=0,natoA=performance.now(); // sul telefono sboccia da solo, senza trattenere lo scorrimento
+const onda=(X,Y)=>{onde.unshift([X,Y,performance.now()]);onde.length=Math.min(8,onde.length)};
+if(!fermo)for(const ev of['pointerdown','pointermove'])scn.addEventListener(ev,e=>{const n=performance.now();if(n-ult<(ev==='pointerdown'?0:170))return;ult=n;const r=cv.getBoundingClientRect();onda((e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height)},{passive:true});
+// i fotogrammi restano compressi in memoria; se ne tengono aperti solo pochi, attorno al punto in cui sei
+async function scarica(){const d=dir,L=F;for(const p of fermo?[0]:[0,1,2,3]){try{const j=await(await fetch(`img/${d}/${p}.json`)).json();for(const k in j){const b=atob(j[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);L[+k]=new Blob([u],{type:'image/webp'})}}catch{}if(dir!==d)return;pronti=p+1}}
+const apriF=i=>{if(!F[i]||B.has(i)||attesa.has(i)||attesa.size>3)return;const d=dir;attesa.add(i);(self.createImageBitmap?createImageBitmap(F[i]):carica(URL.createObjectURL(F[i]))).then(m=>{if(dir===d){B.set(i,m);dim=[m.width,m.height]}}).catch(()=>{F[i]=null}).finally(()=>attesa.delete(i))};
+const misura=()=>{const w=scn.clientWidth,h=scn.clientHeight;if(w===larg&&h===alt)return;larg=w;alt=h;const d=w/h<.85?'v':'f',p=Math.min(devicePixelRatio||1,d==='v'?1.75:2);cv.width=vetro.width=Math.round(w*p);cv.height=vetro.height=Math.round(h*p);if(gl)gl.viewport(0,0,cv.width,cv.height);if(d!==dir){dir=d;for(const m of B.values())m.close?.();F=[];B=new Map();attesa=new Set();su=[-1,-1];scarica()}};
+const disegnaF=t=>{const dt=Math.min(.1,(t-prima)/1000||.016);prima=t;const r=sez.getBoundingClientRect(),q=fermo?1:Math.min(1,Math.max(0,-r.top/(r.height-alt)));if(solo.matches&&!fermo){if(!via&&B.size&&(pronti>2||pronti&&t-natoA>3500))via=t;const e=via?Math.min(1,(t-via)/4600):0;ora=(.45*e+.55*(.5-.5*Math.cos(Math.PI*e)))/1.12}else{ora+=(q-ora)*(fermo?1:1-Math.exp(-dt*8));if(Math.abs(q-ora)<.0002)ora=q}
+ if(r.bottom>0){const pos=Math.min(1,ora*1.12)*(N-1),v=q>=ora?1:-1,c=Math.round(pos),v1=solo.matches?1:v;for(let k=0;k<9;k++){apriF(c+k*v1);if(k<3)apriF(c-k*v1)}let lo=-1,hi=-1;if(!B.size)for(let k=0;k<N&&!attesa.size;k++){apriF(c-k);apriF(c+k)}
+  for(const k of B.keys()){if(k<=pos&&k>lo)lo=k;if(k>=pos&&(hi<0||k<hi))hi=k}if(lo<0)lo=hi;if(hi<0)hi=lo;
+  if(B.size<6)for(let k=1;k<8;k++){apriF(c-k);apriF(c+k)}
+  for(const[k,m]of B)if(Math.abs(k-pos)>13&&k!==lo&&k!==hi){m.close?.();B.delete(k)}
+  if(lo>=0){let f=hi>lo?(pos-lo)/(hi-lo):0;f=Math.min(1,Math.max(0,(f-.32)/.36));if(hi-lo>5){if(f<.5)hi=lo;else lo=hi;f=0}const W=cv.width,H=cv.height,[mw,mh]=dim,z=Math.max(W/mw,H/mh),sw=W/(mw*z),sh=H/(mh*z);mis=[sw,sh,(1-sw)*(dir==='f'?.62:.5),(1-sh)/2];
+   if(gl){const metti=(k,no)=>{let e=su.indexOf(k);if(e<0){e=su[0]===no?1:0;gl.activeTexture(gl.TEXTURE0+e);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,B.get(k));su[e]=k}return e},a=metti(lo,hi),b=metti(hi,lo),n=performance.now();if(!fermo&&n-auto>2600){auto=n;onda(dir==='f'?.62:.5,.24)}const w=new Float32Array(24).fill(-1);onde.forEach((e,k)=>{w[k*3]=e[0];w[k*3+1]=e[1];w[k*3+2]=(n-e[2])/1000});gl.uniform1i(loc.t0,a);gl.uniform1i(loc.t1,b);gl.uniform1f(loc.f,f);gl.uniform2f(loc.s,mis[0],mis[1]);gl.uniform2f(loc.o,mis[2],mis[3]);gl.uniform1f(loc.a,W/H);gl.uniform3fv(loc.w,w);gl.drawArrays(gl.TRIANGLES,0,3);x.drawImage(vetro,0,0)}
+   else{const p=m=>x.drawImage(m,mis[2]*mw,mis[3]*mh,sw*mw,sh*mh,0,0,W,H);p(B.get(lo));if(f>0){x.globalAlpha=f;p(B.get(hi));x.globalAlpha=1}}self.__q=[pos,lo,hi,B.size]}}
+ const O=(a,b,c,d)=>Math.min(1,Math.max(0,(ora-a)/(b-a)),Math.max(0,(d-ora)/(d-c)));if(!fermo){const v=[O(-.2,-.1,.16,.28),O(.32,.42,.56,.66),O(.72,.84,2,3)];fr.forEach((e,i)=>{e.style.setProperty('--o',v[i].toFixed(3));e.classList.toggle('su',v[i]>.5)})}requestAnimationFrame(disegnaF)};
+addEventListener('resize',misura);misura();requestAnimationFrame(disegnaF);disegna();
+}
+</script>
+</body>
+</html>
