@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <title>Ninfea, estetica e rituali</title>
-<meta name="claude:search" content="Sito di esempio di fascia alta per un centro estetico. Una ninfea sboccia sull'acqua mentre si scorre, poi trattamenti con listino, prova dello smalto, prenotazione con totale, buono regalo da personalizzare, domande e orari. Colori verde acqua profondo e rosa petalo.">
+<meta name="claude:search" content="Sito di esempio di fascia alta per un centro estetico. Quattro prodotti a tutto schermo avvolti da crema, smalto, miele e olio cambiano colore da soli; scorrendo il prodotto scende nella griglia dei trattamenti. Poi listino, prova dello smalto, prenotazione con totale, buono regalo, domande e orari.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Centro estetico su appuntamento: viso, mani e piedi, epilazione e corpo. Componi il tuo rituale e vedi subito tempo e prezzo.">
-<meta name="theme-color" content="#04201c">
+<meta name="theme-color" content="#a34e3f">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Ninfea, estetica e rituali">
 <meta property="og:description" content="Sito di esempio per centri estetici: componi il rituale, prova lo smalto, crea il buono regalo.">
 <meta property="og:url" content="https://savoranigabriele9.github.io/ninfea/"><meta property="og:image" content="https://savoranigabriele9.github.io/ninfea/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cg fill='%23f4b3bb'%3E%3Cpath d='M32 12q9 14 0 34-9-20 0-34z'/%3E%3Cpath d='M12 24q16 4 19 23Q13 42 12 24z'/%3E%3Cpath d='M52 24q-16 4-19 23 18-5 19-23z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cpath fill='%23f4b3bb' d='M32 10q17 21 17 31a17 15 0 0 1-34 0q0-10 17-31z'/%3E%3C/svg%3E">
 <link rel="preload" href="font/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
 </head>
 <body>
-<div class="avviso">Sito di esempio: centro, persone, indirizzo e prezzi sono inventati.</div>
+<div class="avviso">Sito di esempio: centro, persone e prezzi sono inventati.</div>
 <header><a href="#inizio">Ninfea</a>
 <nav id="voci" aria-label="Menu"><a href="#rituali">Trattamenti</a><a href="#smalto">Smalti</a><a href="#percorsi">Percorsi</a><a href="#buono">Buono regalo</a><a href="#metodo">Come lavoriamo</a><a href="#dove">Orari</a></nav>
 <a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><button id="menu" type="button" aria-expanded="false" aria-controls="voci"><i></i>Menu</button></header>
 <main>
-<section class="sboccio" id="inizio"><div class="scena"><canvas id="fiore" role="img" aria-label="Una ninfea rosa che sboccia sull'acqua scura"></canvas>
-<div class="frase"><h1>Ninfea</h1><p>Estetica e rituali, su appuntamento.</p><div class="fila solotel"><a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><a class="btn vuoto" href="#rituali">Trattamenti</a></div></div>
-<div class="frase"><h2>Prenditi il tempo di sbocciare</h2><p>Una persona alla volta, senza fretta e senza telefoni che squillano.</p></div>
-<div class="frase"><h2>Componi il tuo rituale</h2><p>Scegli i trattamenti e vedi subito quanto dura e quanto costa.</p><div class="fila"><a class="btn" href="#rituali">Guarda i trattamenti</a><a class="btn vuoto" data-prenota target="_blank" href="prenota.html">Prenota</a></div></div>
-</div></section>
-<section id="rituali" aria-label="Trattamenti"></section>
-<section class="sez" id="consiglio"><div class="in" id="quiz" aria-live="polite"></div></section>
+<section class="vetrina" id="inizio" aria-roledescription="carosello" aria-label="I nostri trattamenti"><div id="sfondi" aria-hidden="true"></div><div id="parole" aria-hidden="true"></div>
+<div class="detto"><h1 id="vT">Una pelle che respira</h1><p id="vF">Centro estetico su appuntamento, una persona alla volta.</p></div>
+<div class="fare"><b id="vE"></b><div class="fila"><a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><a class="btn vuoto" href="#rituali">Prezzi</a></div></div>
+<div class="frecce"><button type="button" id="prima" aria-label="Trattamento precedente"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" id="dopo" aria-label="Trattamento successivo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></section>
+<div id="volo" aria-hidden="true"></div>
+<section class="sez" id="rituali"><div class="in"><h2>Scegli da dove iniziare</h2></div><div id="griglia" role="group" aria-label="Trattamenti"></div><div id="listino" aria-live="polite"></div></section>
+<section id="consiglio"><video muted loop playsinline preload="none" poster="video/cera.jpg" src="video/cera.mp4" aria-label="Cera al miele che cola dalla spatola"></video><div class="in" id="quiz" aria-live="polite"></div></section>
 <section class="sez" id="smalto"><div class="in"><div class="testo"><h2>Di che colore ti senti?</h2><p>Tocca una tinta e guardala dal vero. Se ti convince la teniamo pronta per te.</p><div class="tinte" id="tinte" role="group" aria-label="Colori dello smalto"></div><div id="tinta" aria-live="polite"></div><div><button class="btn" id="tieni" type="button">Aggiungi questo colore</button></div></div><canvas id="boccetta" width="960" height="1200" role="img" aria-label="Boccetta di smalto nel colore scelto"></canvas></div></section>
 <section class="pacchi" id="percorsi" aria-label="Percorsi"></section>
 <section class="sez" id="buono"><div class="in"><div class="testo"><h2>Un regalo che profuma di calma</h2><p>Scrivi i nomi e guarda il buono prendere forma. Poi lo scarichi, o ce lo mandi e lo prepariamo stampato.</p>
@@ -44,9 +44,13 @@
 <script src="dati.js"></script>
 <script>
 {
-const FILM=[['viso','#dfc1b9','#2b1512'],['goccia','#d9ccc7','#33101a'],['cera','#e2b27c','#331a04'],['corpo','#0f4438','#ffffff']];
-const S={sel:new Map(),tinta:0,colore:null,importo:60};
-$('rituali').innerHTML=RITI.map((r,i)=>`<article class="mondo" style="--b:${FILM[i][1]};--c:${FILM[i][2]}"><div class="film"><video muted loop playsinline preload="none" poster="video/${FILM[i][0]}.jpg" src="video/${FILM[i][0]}.mp4" aria-label="${r[3]}"></video></div><div class="dentro"><h2>${r[1]}</h2><p>${r[2]}</p><div>${r[4].map((v,j)=>`<button type="button" class="voce" data-k="${i}-${j}" aria-pressed="false"><div><b>${v[0]}</b><small>${dur(v[1])}</small></div><span>${eur(v[2])}</span><i aria-hidden="true"></i></button>`).join('')}</div></div></article>`).join('');
+const S={sel:new Map(),tinta:0,colore:null,importo:60,cat:0};
+const COLORI=[['#f3bdb0','#a34e3f','#f0c4b9','#45160e'],['#f0455a','#8f0a20','#c9152f','#ffffff'],['#ffbf4d','#b35c06','#f0a63a','#3a1c00'],['#2f8a6d','#062e25','#0f4438','#ffffff']],PAROLE=['VISO','MANI','CERA','OLIO'],FOTO=['viso','mani','cera','corpo'],
+FRASI=[['Una pelle che respira','Crema tiepida, mani lente, luce bassa.'],['Mani da far vedere','Dalla forma alla tinta. Il colore lo provi qui sotto.'],['Via tutto, con dolcezza','Cera al miele, tiepida al punto giusto.'],['Un\'ora in cui nessuno ti cerca','Olio caldo e pietre calde, dalle spalle ai piedi.']],
+minimo=i=>'da '+eur(Math.min(...RITI[i][4].map(v=>v[2])));
+$('griglia').innerHTML=RITI.map((r,i)=>`<button type="button" data-cat="${i}" style="--a:${COLORI[i][0]};--b:${COLORI[i][1]}"><img src="img/${FOTO[i]}.webp" alt="" loading="lazy"><b>${r[1]}</b><span>${minimo(i)}</span></button>`).join('');
+const listino=()=>{const i=S.cat,r=RITI[i],q=$('listino');q.style.setProperty('--b',COLORI[i][2]);q.style.setProperty('--c',COLORI[i][3]);q.innerHTML=`<div><h3>${r[1]}</h3><p>${r[2]}</p></div><div>${r[4].map((v,j)=>`<button type="button" class="voce" data-k="${i}-${j}" aria-pressed="${S.sel.has(i+'-'+j)}"><div><b>${v[0]}</b><small>${dur(v[1])}</small></div><span>${eur(v[2])}</span><i aria-hidden="true"></i></button>`).join('')}</div>`;for(const b of $('griglia').children)b.setAttribute('aria-pressed',+b.dataset.cat===i)};
+$('griglia').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=+b.dataset.cat;listino();const y=$('listino').getBoundingClientRect();if(y.top>innerHeight*.72)scrollTo({top:scrollY+y.top-innerHeight*.35,behavior:calmo?'auto':'smooth'})});
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,occhioV=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting&&!calmo)e.target.play().catch(()=>{});else e.target.pause()}),{rootMargin:'15%'});document.querySelectorAll('video').forEach(v=>occhioV.observe(v));
 // ===== percorsi =====
 const PACCHI=[['Sposa','#0b2925','#fff',['Otto settimane prima, analisi della pelle','Tre rituali viso','Prova dello smalto','Il giorno prima: mani, piedi e massaggio'],290],['Pelle nuova','#f4b3bb','#0b2925',['Un incontro ogni due settimane','Quattro trattamenti viso','Scheda con i consigli per casa','Un controllo dopo un mese'],190],['Mani sempre pronte','#e2b27c','#331a04',['Un semipermanente ogni tre settimane','Quattro appuntamenti già fissati','Una riparazione compresa','Il colore lo cambi quando vuoi'],120]];
@@ -84,33 +88,36 @@ const carta=()=>{const c=kc;c.fillStyle='#04201c';c.fillRect(0,0,1600,1000);if(s
 const VAL=[40,60,100,150];const importi=()=>{$('importi').innerHTML=VAL.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===S.importo}">${v} €</button>`).join('');$('chiedi').href=wa(`Ciao Ninfea! Vorrei un buono regalo da ${S.importo} € per ${$('per').value||'…'}, da parte di ${$('da').value||'…'}. Dedica: ${$('dedica').value}`);carta()};
 $('importi').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.importo=+b.dataset.v;importi()}});for(const i of['per','da','dedica'])$(i).addEventListener('input',importi);
 $('scarica').addEventListener('click',()=>$('carta').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='buono-ninfea.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png'));
-$('chiedi').style.color='inherit';importi();document.fonts?.ready.then(carta);carica('img/ninfea.webp').then(i=>{sf=i;carta()}).catch(()=>{});
+$('chiedi').style.color='inherit';importi();document.fonts?.ready.then(carta);carica('img/buono.webp').then(i=>{sf=i;carta()}).catch(()=>{});
 // ===== orari =====
 {const o=new Date,g=o.getDay(),h=o.getHours()+o.getMinutes()/60,f=ORARI[g];$('orari').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===g?'oggi':''}"><td>${GG[i]}</td><td>${ORARI[i]?ORARI[i].map(x=>x+':00').join(' – '):'Chiuso'}</td></tr>`).join('');if(f&&h>=f[0]&&h<f[1])$('stato').textContent=`Adesso siamo aperte, fino alle ${f[1]}:00.`;else{let n=f&&h<f[0]?0:1;while(!ORARI[(g+n)%7])n++;$('stato').textContent=`Adesso siamo chiuse. Riapriamo ${n===0?'oggi':n===1?'domani':GG[(g+n)%7].toLowerCase()} alle ${ORARI[(g+n)%7][0]}:00.`}}
 // ===== menù =====
 const menu=$('menu'),voci=$('voci'),apri=v=>{voci.classList.toggle('aperto',v);menu.setAttribute('aria-expanded',v)};
 menu.addEventListener('click',()=>apri(!voci.classList.contains('aperto')));voci.addEventListener('click',e=>e.target.closest('a')&&apri(false));document.addEventListener('click',e=>!e.target.closest('header')&&apri(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&voci.classList.contains('aperto')){apri(false);menu.focus()}});
-// ===== fioritura legata allo scorrimento =====
-const N=95,cv=$('fiore'),fermo=calmo,sez=document.querySelector('.sboccio'),scn=cv.parentElement,fr=[...document.querySelectorAll('.frase')],vetro=document.createElement('canvas'),gl=vetro.getContext('webgl',{alpha:false}),x=cv.getContext('2d',{alpha:false});let dir=null,F=[],B=new Map(),attesa=new Set(),ora=0,prima=0,mis=[1,1,0,0],dim=[0,0],larg=0,alt=0,onde=[],loc={},tex=[],su=[-1,-1];
-if(gl){const sh=(t,c)=>{const q=gl.createShader(t);gl.shaderSource(q,c);gl.compileShader(q);return q},prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D t0,t1;uniform float f;uniform vec2 s,o;uniform float a;uniform vec3 w[8];void main(){vec2 d=vec2(0.);float l=0.;for(int i=0;i<8;i++){float e=w[i].z;if(e<0.)continue;vec2 q=vec2((v.x-w[i].x)*a,(v.y-w[i].y)*2.1);float r=length(q)+.0001,g=sin(r*46.-e*9.)*exp(-r*4.5)*exp(-e*1.25)*smoothstep(e*.42+.05,e*.42-.06,r);d+=q/r*g;l+=g;}float m=smoothstep(.62,.30,v.y);vec2 u=vec2(v.x,1.-v.y)*s+o+vec2(d.x,-d.y)*.010*m;gl_FragColor=vec4(mix(texture2D(t0,u).rgb,texture2D(t1,u).rgb,f)+l*.07*m*vec3(.75,1.,.92),1.);}`));gl.linkProgram(prog);gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const ap=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);for(const n of['t0','t1','f','s','o','a','w'])loc[n]=gl.getUniformLocation(prog,n);
-for(const k of[0,1]){tex[k]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,tex[k]);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b)}}
-const solo=matchMedia('(max-width:940px)');let ult=0,auto=0,via=0,pronti=0,natoA=performance.now(); // sul telefono sboccia da solo, senza trattenere lo scorrimento
-const onda=(X,Y)=>{onde.unshift([X,Y,performance.now()]);onde.length=Math.min(8,onde.length)};
-if(!fermo)for(const ev of['pointerdown','pointermove'])scn.addEventListener(ev,e=>{const n=performance.now();if(n-ult<(ev==='pointerdown'?0:170))return;ult=n;const r=cv.getBoundingClientRect();onda((e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height)},{passive:true});
-// i fotogrammi restano compressi in memoria; se ne tengono aperti solo pochi, attorno al punto in cui sei
-async function scarica(){const d=dir,L=F;for(const p of fermo?[0]:[0,1,2,3]){try{const j=await(await fetch(`img/${d}/${p}.json`)).json();for(const k in j){const b=atob(j[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);L[+k]=new Blob([u],{type:'image/webp'})}}catch{}if(dir!==d)return;pronti=p+1}}
-const apriF=i=>{if(!F[i]||B.has(i)||attesa.has(i)||attesa.size>3)return;const d=dir;attesa.add(i);(self.createImageBitmap?createImageBitmap(F[i]):carica(URL.createObjectURL(F[i]))).then(m=>{if(dir===d){B.set(i,m);dim=[m.width,m.height]}}).catch(()=>{F[i]=null}).finally(()=>attesa.delete(i))};
-const misura=()=>{const w=scn.clientWidth,h=scn.clientHeight;if(w===larg&&h===alt)return;larg=w;alt=h;const d=w/h<.85?'v':'f',p=Math.min(devicePixelRatio||1,d==='v'?1.75:2);cv.width=vetro.width=Math.round(w*p);cv.height=vetro.height=Math.round(h*p);if(gl)gl.viewport(0,0,cv.width,cv.height);if(d!==dir){dir=d;for(const m of B.values())m.close?.();F=[];B=new Map();attesa=new Set();su=[-1,-1];scarica()}};
-const disegnaF=t=>{const dt=Math.min(.1,(t-prima)/1000||.016);prima=t;const r=sez.getBoundingClientRect(),q=fermo?1:Math.min(1,Math.max(0,-r.top/(r.height-alt)));if(solo.matches&&!fermo){if(!via&&B.size&&(pronti>2||pronti&&t-natoA>3500))via=t;const e=via?Math.min(1,(t-via)/4600):0;ora=(.45*e+.55*(.5-.5*Math.cos(Math.PI*e)))/1.12}else{ora+=(q-ora)*(fermo?1:1-Math.exp(-dt*8));if(Math.abs(q-ora)<.0002)ora=q}
- if(r.bottom>0){const pos=Math.min(1,ora*1.12)*(N-1),v=q>=ora?1:-1,c=Math.round(pos),v1=solo.matches?1:v;for(let k=0;k<9;k++){apriF(c+k*v1);if(k<3)apriF(c-k*v1)}let lo=-1,hi=-1;if(!B.size)for(let k=0;k<N&&!attesa.size;k++){apriF(c-k);apriF(c+k)}
-  for(const k of B.keys()){if(k<=pos&&k>lo)lo=k;if(k>=pos&&(hi<0||k<hi))hi=k}if(lo<0)lo=hi;if(hi<0)hi=lo;
-  if(B.size<6)for(let k=1;k<8;k++){apriF(c-k);apriF(c+k)}
-  for(const[k,m]of B)if(Math.abs(k-pos)>13&&k!==lo&&k!==hi){m.close?.();B.delete(k)}
-  if(lo>=0){let f=hi>lo?(pos-lo)/(hi-lo):0;f=Math.min(1,Math.max(0,(f-.32)/.36));if(hi-lo>5){if(f<.5)hi=lo;else lo=hi;f=0}const W=cv.width,H=cv.height,[mw,mh]=dim,z=Math.max(W/mw,H/mh),sw=W/(mw*z),sh=H/(mh*z);mis=[sw,sh,(1-sw)*(dir==='f'?.62:.5),(1-sh)/2];
-   if(gl){const metti=(k,no)=>{let e=su.indexOf(k);if(e<0){e=su[0]===no?1:0;gl.activeTexture(gl.TEXTURE0+e);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,B.get(k));su[e]=k}return e},a=metti(lo,hi),b=metti(hi,lo),n=performance.now();if(!fermo&&n-auto>2600){auto=n;onda(dir==='f'?.62:.5,.24)}const w=new Float32Array(24).fill(-1);onde.forEach((e,k)=>{w[k*3]=e[0];w[k*3+1]=e[1];w[k*3+2]=(n-e[2])/1000});gl.uniform1i(loc.t0,a);gl.uniform1i(loc.t1,b);gl.uniform1f(loc.f,f);gl.uniform2f(loc.s,mis[0],mis[1]);gl.uniform2f(loc.o,mis[2],mis[3]);gl.uniform1f(loc.a,W/H);gl.uniform3fv(loc.w,w);gl.drawArrays(gl.TRIANGLES,0,3);x.drawImage(vetro,0,0)}
-   else{const p=m=>x.drawImage(m,mis[2]*mw,mis[3]*mh,sw*mw,sh*mh,0,0,W,H);p(B.get(lo));if(f>0){x.globalAlpha=f;p(B.get(hi));x.globalAlpha=1}}self.__q=[pos,lo,hi,B.size]}}
- const O=(a,b,c,d)=>Math.min(1,Math.max(0,(ora-a)/(b-a)),Math.max(0,(d-ora)/(d-c)));if(!fermo){const v=[O(-.2,-.1,.16,.28),O(.32,.42,.56,.66),O(.72,.84,2,3)];fr.forEach((e,i)=>{e.style.setProperty('--o',v[i].toFixed(3));e.classList.toggle('su',v[i]>.5)})}requestAnimationFrame(disegnaF)};
-addEventListener('resize',misura);misura();requestAnimationFrame(disegnaF);disegna();
+// ===== vetrina: gira da sola, e scorrendo il prodotto scende nella sua casella =====
+const N=4,vet=$('inizio'),mo=(a,n)=>((a%n)+n)%n,lim=(v,a,b)=>Math.min(b,Math.max(a,v));
+$('sfondi').innerHTML=COLORI.map(c=>`<div style="background:radial-gradient(circle at 50% 42%,${c[0]},${c[1]} 80%)"></div>`).join('');
+$('parole').innerHTML=PAROLE.map(p=>`<div>${[...p].map(l=>`<span>${l}</span>`).join('')}</div>`).join('');
+$('volo').innerHTML=FOTO.map((f,i)=>`<img src="img/${f}.webp" alt="" draggable="false"${i?'':' fetchpriority="high"'}>`).join('');
+const SF=[...$('sfondi').children],PA=[...$('parole').children],VO=[...$('volo').children],CASE=[...$('griglia').querySelectorAll('img')];
+let W=0,H=0,L=0,cy=0,pos=0,meta=0,vel=0,cur=-1,mx=0,my=0,sx=0,sy=0,giu=null,ult=performance.now(),mosso=ult,ca=[];
+const misura=()=>{W=vet.clientWidth;H=vet.clientHeight;const tel=W<=940,y0=vet.getBoundingClientRect().top+scrollY;L=tel?Math.min(W*1.22,H*.66):Math.min(H*1.12,W*.66);cy=H*(tel?.415:.49);const v=$('volo').style;v.top=y0+'px';for(const i of VO)i.style.width=L+'px';ca=CASE.map(i=>{const r=i.parentElement.getBoundingClientRect(),w=i.offsetWidth;return{x:r.left+i.offsetLeft+w/2,y:r.top+scrollY-y0+i.offsetTop+w/2,w}})};
+const testi=i=>{if(i===cur)return;cur=i;$('vT').textContent=FRASI[i][0];$('vF').textContent=FRASI[i][1];$('vE').textContent=minimo(i);document.querySelector('meta[name=theme-color]').content=COLORI[i][1];for(const e of vet.querySelectorAll('.detto,.fare')){e.classList.remove('cambia');void e.offsetWidth;e.classList.add('cambia')}S.cat=i;listino()};
+const vai=n=>{meta=n;mosso=performance.now();testi(mo(Math.round(n),N))};
+const giro=t=>{requestAnimationFrame(giro);const dt=Math.min(.04,(t-ult)/1000);ult=t;const y=scrollY,i0=mo(Math.round(meta),N),c=ca[i0],arrivo=Math.max(60,c.y-H*.62),q=lim(y/arrivo,0,1);if(y>arrivo+H*1.6)return;
+ if(!giu){vel+=((meta-pos)*60-vel*13)*dt;pos+=vel*dt;if(calmo){pos=meta;vel=0}}
+ sx+=(mx-sx)*Math.min(1,dt*5);sy+=(my-sy)*Math.min(1,dt*5);const e=q*q*(3-2*q);
+ for(let i=0;i<N;i++){const d=mo(i-pos+N/2,N)-N/2,v=Math.abs(d)<.98;PA[i].style.visibility=v?'':'hidden';VO[i].style.visibility=v&&(q<1||i!==i0)&&(i===i0||q<.02)?'':'hidden';CASE[i].style.visibility=i===i0&&q<1?'hidden':'';SF[i].style.opacity=lim(1.5-Math.abs(d)*2,0,1);SF[i].style.zIndex=Math.abs(d)<.5?1:0;if(!v)continue;
+  const a=calmo?0:t/1000+i*2,k=i===i0?e:0,gx=W/2+d*W*(W<941?1.2:.95)+sx*26,gy=cy+Math.sin(a)*9+sy*16,s=(1-Math.abs(d)*.2)*(1-k)+c.w/L*k;
+  PA[i].style.opacity=lim(1.2-Math.abs(d)*2,0,1);PA[i].style.transform=`translate(${d*W*.25-sx*14}px,${y*.25}px)`;
+  VO[i].style.transform=`translate(${gx*(1-k)+c.x*k-L/2}px,${gy*(1-k)+c.y*k-L/2}px) rotate(${(d*28+lim(vel,-4,4)*1.5+Math.sin(a*.6)*1.3)*(1-k)+Math.sin(k*Math.PI)*-14}deg) scale(${s})`}};
+vet.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')||scrollY>40)return;giu={x:e.clientX,u:e.clientX,t:e.timeStamp,p:pos,v:0}});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&W>940){mx=e.clientX/W*2-1;my=e.clientY/H*2-1}if(!giu)return;giu.v=(e.clientX-giu.u)/W/Math.max(.004,(e.timeStamp-giu.t)/1000);giu.u=e.clientX;giu.t=e.timeStamp;pos=giu.p-(e.clientX-giu.x)/W*1.05},{passive:true});
+const lascia=()=>{if(!giu)return;const g=giu;giu=null;vel=-g.v;const d=pos-g.p,b=Math.round(g.p);vai(Math.abs(d)>.12||Math.abs(g.v)>.6?b+Math.sign(d||-g.v):b)};addEventListener('pointerup',lascia);addEventListener('pointercancel',lascia);
+$('prima').onclick=()=>vai(Math.round(meta)-1);$('dopo').onclick=()=>vai(Math.round(meta)+1);vet.addEventListener('keydown',e=>{if(e.key==='ArrowRight')vai(meta+1);if(e.key==='ArrowLeft')vai(meta-1)});
+if(!calmo)setInterval(()=>{if(!giu&&!document.hidden&&scrollY<20&&performance.now()-mosso>4600)vai(meta+1)},300);
+addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('pieno',scrollY>vet.offsetTop+60);if(scrollY>20)mosso=performance.now()},{passive:true});
+new ResizeObserver(misura).observe(document.querySelector('main'));addEventListener('resize',misura);document.fonts?.ready.then(misura);misura();vai(0);requestAnimationFrame(giro);disegna();
 }
 </script>
 </body>
