@@ -187,3 +187,5 @@ tr.entra{transform:translateX(-40px)}.tinte .entra{transform:scale(0)}.tinte .en
 .pren header{position:sticky;top:0;z-index:30;margin:0;background:var(--acqua);justify-content:space-between}
 .pren header .indietro{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 22px 8px 16px;margin:0;border-radius:99px;background:#fff;color:var(--ink);font:600 17px/1 Sans,sans-serif;letter-spacing:0}.pren header .indietro:hover{background:#ffe7e4}.indietro svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pren header .nome{font:400 32px/1 Ninfeo,Georgia,serif;letter-spacing:-.02em;text-decoration:none;color:#fff}.pren .conto{top:96px}.pren .passo{scroll-margin-top:90px}
+#griglia img.via,#griglia .attesa img,#griglia .attesa .giro{visibility:hidden}
+#rituali>.in{z-index:7}
