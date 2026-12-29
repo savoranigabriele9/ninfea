@@ -6,8 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Scegli i trattamenti, la persona, il giorno e l'ora. Il messaggio per prenotare si scrive da solo.">
 <meta name="theme-color" content="#04201c"><meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cg fill='%23f4b3bb'%3E%3Cpath d='M32 12q9 14 0 34-9-20 0-34z'/%3E%3Cpath d='M12 24q16 4 19 23Q13 42 12 24z'/%3E%3Cpath d='M52 24q-16 4-19 23 18-5 19-23z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="stile.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cpath fill='%23f4b3bb' d='M32 10q17 21 17 31a17 15 0 0 1-34 0q0-10 17-31z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="Prenota da Ninfea"><meta property="og:description" content="Scegli i trattamenti, la persona, il giorno e l'ora."><meta property="og:url" content="https://savoranigabriele9.github.io/ninfea/prenota.html"><meta property="og:image" content="https://savoranigabriele9.github.io/ninfea/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="stylesheet" href="stile.css?v=10">
 </head>
 <body class="pren">
 <div class="avviso">Sito di esempio: centro, persone e prezzi sono inventati.</div>
@@ -20,20 +21,20 @@
 <section class="passo"><h2>Che giorno?</h2><div class="scelte" id="giorni"></div></section>
 <section class="passo" id="p-ora"><h2>A che ora?</h2><p>Il centro ti conferma l'orario su WhatsApp.</p><div id="ore"></div></section>
 <section class="passo"><h2>Come ti chiami?</h2><div class="campi"><label for="nome">Nome<input id="nome" autocomplete="name" maxlength="40"></label><label for="note">Vuoi dirci qualcosa? Se vuoi<textarea id="note" rows="3" maxlength="240"></textarea></label></div></section>
-</div><aside class="conto" aria-live="polite"><h3>Riepilogo</h3><ul id="lista"></ul><dl id="somma"></dl><a class="btn" id="manda" data-manda href="#p-cosa"></a><a id="ics" download="ninfea.ics" hidden>Salva nel calendario</a></aside></div></main>
+</div><aside class="conto" aria-label="Riepilogo"><p class="nascosto" id="voceT" aria-live="polite"></p><h3>Riepilogo</h3><ul id="lista"></ul><dl id="somma"></dl><a class="btn" id="manda" data-manda href="#p-cosa"></a><a id="ics" download="ninfea.ics" hidden>Salva nel calendario</a></aside></div></main>
 <div id="fondo"><span id="fondoT"></span><a class="btn" data-manda href="#p-cosa"></a></div>
 <footer><div class="in"><p>Questo sito non usa cookie.<br>© 2026 Ninfea. Sito creato da StudioSitiWeb</p></div></footer>
-<script src="dati.js?v=6"></script>
+<script src="dati.js?v=10"></script>
 <script>
 {
 const S={sel:[],chi:0,giorno:0,ora:null,colore:null,scheda:0},G=[];
-{const d=new Date();d.setHours(0,0,0,0);while(G.length<12){d.setDate(d.getDate()+1);if(ORARI[d.getDay()]&&!['1-1','6-1','25-4','1-5','2-6','15-8','1-11','8-12','25-12','26-12'].includes(d.getDate()+'-'+(d.getMonth()+1)))G.push(new Date(d))}}
+{const d=new Date();d.setHours(0,0,0,0);while(G.length<12){d.setDate(d.getDate()+1);if(orarioDi(d))G.push(new Date(d))}}
 // quello che hai scelto nel sito arriva con il collegamento
 {const[a,c]=location.hash.replace(/^#r-/,'').split('-c-'),n=(a||'').split('-');for(let i=0;i+1<n.length;i+=2){const k=n[i]+'-'+n[i+1];if(RITI[n[i]]?.[4][n[i+1]]&&!S.sel.includes(k))S.sel.push(k)}if(c&&TINTE[c]&&S.sel.includes('1-1'))S.colore=+c;if(S.sel.length)S.scheda=+S.sel[0][0]}
 const voce=k=>{const[i,j]=k.split('-');return RITI[i][4][j]},hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),z=v=>String(v).padStart(2,'0');
 const oreDi=m=>{const[a,b]=ORARI[G[S.giorno].getDay()],o=[];for(let t=a*60;t<b*60;t+=60)o.push([t,t+Math.max(m,15)<=b*60]);return o};
 const tasti=(id,h,f)=>{const e=$(id);e.innerHTML=h;e.onclick=v=>{const b=v.target.closest('button');if(b&&!b.disabled){const q=b.dataset.i;f(+q);disegna();e.querySelector(`[data-i="${q}"]`)?.focus({preventScroll:true})}}};
-const cambia=k=>{S.sel.includes(k)?S.sel=S.sel.filter(x=>x!==k):S.sel.push(k);if(!S.sel.includes('1-1'))S.colore=null;disegna()};
+const cambia=k=>{S.sel.includes(k)?S.sel=S.sel.filter(x=>x!==k):S.sel.push(k);if(!S.sel.includes('1-1'))S.colore=null;disegna();(document.querySelector(`#tratta [data-k="${k}"]`)||document.querySelector('#lista button'))?.focus({preventScroll:true})};
 function disegna(){
  const c=contoDi(S.sel.map(voce)),n=S.sel.length,ore=oreDi(c.m);if(S.ora!==null&&!ore.some(o=>o[0]===S.ora&&o[1]))S.ora=null;
  tasti('schede',RITI.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===S.scheda}">${r[1]}</button>`).join(''),i=>S.scheda=i);
@@ -41,17 +42,20 @@ function disegna(){
  $('p-colore').hidden=!S.sel.includes('1-1');tasti('tinte',TINTE.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${t[0]}" aria-pressed="${i===S.colore}" style="background:${t[1]}"></button>`).join(''),i=>S.colore=i);$('tinta').textContent=S.colore===null?'Puoi anche deciderlo da noi.':TINTE[S.colore][0];
  tasti('chi',PERSONE.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===S.chi}">${p}</button>`).join(''),i=>S.chi=i);
  tasti('giorni',G.map((d,i)=>`<button type="button" class="giorno" data-i="${i}" aria-pressed="${i===S.giorno}">${GG[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${d.toLocaleDateString('it-IT',{month:'short'})}</button>`).join(''),i=>S.giorno=i);
- tasti('ore',[['Mattina',0,780],['Pomeriggio',780,1440]].map(f=>{const o=ore.filter(x=>x[0]>=f[1]&&x[0]<f[2]);return o.length?`<div class="fascia">${f[0]}</div><div class="scelte">${o.map(([t,ok])=>`<button type="button" data-i="${t}" aria-pressed="${t===S.ora}" ${ok?'':'disabled'}>${hm(t)}</button>`).join('')}</div>`:''}).join(''),i=>S.ora=i);
+ tasti('ore',(ore.some(o=>o[1])?'':'<p class="nota">Tutto insieme non ci sta in questa giornata. Togli qualcosa, scegli un altro giorno o scrivici: lo dividiamo in due visite.</p>')+[['Mattina',0,780],['Pomeriggio',780,1440]].map(f=>{const o=ore.filter(x=>x[0]>=f[1]&&x[0]<f[2]);return o.length?`<div class="fascia">${f[0]}</div><div class="scelte">${o.map(([t,ok])=>`<button type="button" data-i="${t}" aria-pressed="${t===S.ora}" ${ok?'':'disabled'}>${hm(t)}</button>`).join('')}</div>`:''}).join(''),i=>S.ora=i);
  const D=G[S.giorno],q=D.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
  $('lista').innerHTML=S.sel.map(k=>`<li><span>${voce(k)[0]}${k==='1-1'&&S.colore!==null?', '+TINTE[S.colore][0].toLowerCase():''}</span><button type="button" data-k="${k}" aria-label="Togli ${voce(k)[0]}">Togli</button></li>`).join('')||'<li>Non hai ancora scelto niente.</li>';
  $('somma').innerHTML=`<div><dt>Quando</dt><dd>${q}${S.ora!==null?', '+hm(S.ora):''}</dd></div><div><dt>Con</dt><dd>${PERSONE[S.chi]}</dd></div>`+(n?`<div><dt>Durata</dt><dd>${dur(c.m)}</dd></div>${c.s?`<div><dt>Sconto 10%</dt><dd>−${eur(c.s)}</dd></div>`:''}<div class="tot"><dt>Totale</dt><dd>${eur(c.t)}</dd></div>`:'');
  $('fondoT').innerHTML=n?`<b>${eur(c.t)}</b>${n} ${n===1?'trattamento':'trattamenti'}`:'Il tuo rituale';
- const nome=$('nome').value.trim(),note=$('note').value.trim(),t=`Ciao Ninfea! ${nome?'Sono '+nome+', vorrei':'Vorrei'} prenotare:\n${S.sel.map(k=>'- '+voce(k)[0]+(k==='1-1'&&S.colore!==null?` (${TINTE[S.colore][0].toLowerCase()})`:'')).join('\n')}\nQuando: ${q}, ore ${S.ora===null?'':hm(S.ora)}\nCon: ${S.chi?PERSONE[S.chi]:'la prima libera'}\nDurata ${dur(c.m).trim()}, totale ${eur(c.t)}${note?'\nNote: '+note:''}`;
- for(const a of document.querySelectorAll('[data-sito]'))a.href='index.html'+(S.sel.length?indirizzo(S.sel,S.colore).replace('prenota.html',''):'#griglia');
- for(const a of document.querySelectorAll('[data-manda]')){const ok=n&&S.ora!==null;a.textContent=ok?'Prenota su WhatsApp':n?"Scegli l'ora":'Scegli un trattamento';a.href=ok?wa(t):n?'#p-ora':'#p-cosa';if(ok){a.target='_blank';a.rel='noopener'}else a.removeAttribute('target')}
- const ic=$('ics');ic.hidden=!(n&&S.ora!==null);if(!ic.hidden){const f=m=>`${D.getFullYear()}${z(D.getMonth()+1)}${z(D.getDate())}T${z(Math.floor(m/60))}${z(m%60)}00`;ic.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ninfea//IT','BEGIN:VEVENT','UID:'+f(S.ora)+'@ninfea','DTSTART:'+f(S.ora),'DTEND:'+f(S.ora+c.m),'SUMMARY:Ninfea (da confermare)','END:VEVENT','END:VCALENDAR'].join('\r\n'))}}
+ $('voceT').textContent=n?`${n} ${n===1?'trattamento':'trattamenti'}, ${dur(c.m)}, ${eur(c.t)}`:'';messaggio();
+ for(const a of document.querySelectorAll('[data-sito]'))a.href='index.html'+(n?indirizzo(S.sel,S.colore).replace('prenota.html',''):'#griglia');
+ const ic=$('ics');ic.hidden=!(n&&S.ora!==null);if(!ic.hidden){const f=m=>`${D.getFullYear()}${z(D.getMonth()+1)}${z(D.getDate())}T${z(Math.floor(m/60))}${z(m%60)}00`;ic.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ninfea//IT','BEGIN:VEVENT','UID:'+f(S.ora)+'@ninfea','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(S.ora),'DTEND:'+f(S.ora+c.m),'SUMMARY:Ninfea (da confermare)','LOCATION:Viale delle Magnolie 8','END:VEVENT','END:VCALENDAR'].join('\r\n'))}}
+// il messaggio si aggiorna mentre scrivi, senza ridisegnare la pagina
+function messaggio(){
+ const c=contoDi(S.sel.map(voce)),n=S.sel.length,q=G[S.giorno].toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}),nome=$('nome').value.trim(),note=$('note').value.trim(),t=`Ciao Ninfea! ${nome?'Sono '+nome+', vorrei':'Vorrei'} prenotare:\n${S.sel.map(k=>'- '+voce(k)[0]+(k==='1-1'&&S.colore!==null?` (${TINTE[S.colore][0].toLowerCase()})`:'')).join('\n')}\nQuando: ${q}, ore ${S.ora===null?'':hm(S.ora)}\nCon: ${S.chi?PERSONE[S.chi]:'la prima libera'}\nDurata ${dur(c.m).trim()}, totale ${eur(c.t)}${note?'\nNote: '+note:''}`;
+ for(const a of document.querySelectorAll('[data-manda]')){const ok=n&&S.ora!==null;a.textContent=ok?'Prenota su WhatsApp':n?"Scegli l'ora":'Scegli un trattamento';a.href=ok?wa(t):n?'#p-ora':'#p-cosa';if(ok){a.target='_blank';a.rel='noopener'}else a.removeAttribute('target')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)cambia(b.dataset.k);const a=e.target.closest('a[href^="#p-"]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView()}});
-for(const i of['nome','note'])$(i).addEventListener('input',disegna);disegna();
+for(const i of['nome','note'])$(i).addEventListener('input',messaggio);disegna();
 }
 </script>
 </body>

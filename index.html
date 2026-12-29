@@ -13,8 +13,8 @@
 <meta property="og:description" content="Sito di esempio per centri estetici: componi il rituale, prova lo smalto, crea il buono regalo.">
 <meta property="og:url" content="https://savoranigabriele9.github.io/ninfea/"><meta property="og:image" content="https://savoranigabriele9.github.io/ninfea/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cpath fill='%23f4b3bb' d='M32 10q17 21 17 31a17 15 0 0 1-34 0q0-10 17-31z'/%3E%3C/svg%3E">
-<link rel="preload" href="font/serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stile.css?v=9">
+<link rel="preload" href="font/serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/sans400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/viso.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="stile.css?v=10">
 </head>
 <body>
 <div class="avviso">Sito di esempio: centro, persone e prezzi sono inventati.</div>
@@ -23,12 +23,12 @@
 <a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><button id="menu" type="button" aria-expanded="false" aria-controls="voci"><i></i>Menu</button></header>
 <main>
 <section class="vetrina" id="inizio" aria-roledescription="carosello" aria-label="I nostri trattamenti"><div id="sfondi" aria-hidden="true"></div><div id="parole" aria-hidden="true"></div>
-<div class="detto"><h1 id="vT">Una pelle che respira</h1><p id="vF">Centro estetico su appuntamento, una persona alla volta.</p></div>
-<div class="fare"><b id="vE"></b><div class="fila"><a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><a class="btn vuoto" href="#griglia">Prezzi</a></div></div>
+<div class="detto"><h1 id="vT">Una pelle che respira</h1><p id="vF">Crema tiepida, mani lente, luce bassa.</p></div>
+<div class="fare"><b id="vE">da 35 €</b><div class="fila"><a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><a class="btn vuoto" href="#griglia">Prezzi</a></div></div>
 <div class="frecce"><button type="button" id="prima" aria-label="Trattamento precedente"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" id="dopo" aria-label="Trattamento successivo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></section>
 <div id="volo" aria-hidden="true"></div><div id="proiettore" aria-hidden="true"></div>
-<section class="sez" id="rituali"><div id="cola" aria-hidden="true"></div><div class="in"><h2>Scegli da dove iniziare</h2></div><div id="griglia" role="group" aria-label="Trattamenti"></div><div id="listino" aria-live="polite"></div></section>
-<section id="consiglio"><video muted loop playsinline preload="none" poster="video/cera.jpg" src="video/cera.mp4" aria-label="Cera al miele che cola dalla spatola"></video><div class="in" id="quiz" aria-live="polite"></div></section>
+<section class="sez" id="rituali"><div id="cola" aria-hidden="true"></div><div class="in"><h2>Scegli da dove iniziare</h2></div><div id="griglia" role="group" aria-label="Trattamenti"></div><div id="listino"></div></section>
+<section id="consiglio"><video muted loop playsinline preload="none" poster="video/cera.jpg" src="video/cera.mp4" aria-label="Cera al miele che cola dalla spatola"></video><div class="in" id="quiz"></div></section>
 <section class="sez" id="smalto"><div id="tenda" aria-hidden="true"><svg class="cola"><path/><path class="luce"/></svg></div><div class="in"><div class="testo"><h2>Di che colore ti senti?</h2><p>Tocca una tinta e guardala dal vero. Se ti convince la teniamo pronta per te.</p><div class="tinte" id="tinte" role="group" aria-label="Colori dello smalto"></div><div id="tinta" aria-live="polite"></div><div><button class="btn" id="tieni" type="button">Aggiungi questo colore</button></div></div><canvas id="boccetta" width="960" height="1200" role="img" aria-label="Boccetta di smalto nel colore scelto"></canvas></div></section>
 <section class="pacchi" id="percorsi" aria-label="Percorsi"></section>
 <section class="sez" id="buono"><div class="in"><div class="testo"><h2>Un regalo che profuma di calma</h2><p>Scrivi i nomi e guarda il buono prendere forma. Poi lo scarichi, o ce lo mandi e lo prepariamo stampato.</p>
@@ -40,16 +40,17 @@
 <section class="sez" id="dove"><div class="in due"><div><h2>Orari</h2><p id="stato" style="margin-top:18px;font-weight:600"></p><table id="orari"></table></div><div class="dove"><h2>Ti aspettiamo</h2><p style="font-size:20px">Viale delle Magnolie 8, primo piano con ascensore</p><p>Parcheggio nel cortile. Suona "Ninfea" e sali: la tisana è già calda.</p><div><a class="btn" style="background:var(--ink);color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text=Ciao%20Ninfea!%20Vorrei%20un'informazione.">Scrivici su WhatsApp</a></div></div></div></section>
 </main>
 <footer><div class="in"><strong>Ninfea</strong><p>Questo sito non usa cookie.<br>© 2026 Ninfea. Sito creato da StudioSitiWeb</p></div></footer>
-<div id="barra"><span id="barraT"></span><a class="btn" data-prenota target="_blank" href="prenota.html">Continua</a></div>
-<script src="dati.js?v=6"></script>
+<dialog id="salva"><p>Tieni premuto sul buono e scegli "Salva immagine".</p><img id="foto" alt="Il tuo buono regalo"><form method="dialog"><button class="btn scuro">Chiudi</button></form></dialog>
+<div id="barra" class="alto"><span id="barraT"></span><a class="btn" data-prenota target="_blank" href="prenota.html">Continua</a></div>
+<script src="dati.js?v=10"></script>
 <script>
 {
 const S={sel:new Map(),tinta:0,colore:null,importo:60,cat:0};
 const COLORI=[['#f3bdb0','#a34e3f','#f0c4b9','#45160e'],['#f0455a','#8f0a20','#c9152f','#ffffff'],['#ffbf4d','#b35c06','#f0a63a','#3a1c00'],['#2f8a6d','#062e25','#0f4438','#ffffff']],PAROLE=['VISO','MANI','CERA','OLIO'],FOTO=['viso','mani','cera','corpo'],
-FRASI=[['Una pelle che respira','Crema tiepida, mani lente, luce bassa.'],['Mani da far vedere','Dalla forma alla tinta. Il colore lo provi qui sotto.'],['Via tutto, con dolcezza','Cera al miele, tiepida al punto giusto.'],['Un\'ora in cui nessuno ti cerca','Olio caldo e pietre calde, dalle spalle ai piedi.']],
+FRASI=[['Una pelle che respira','Crema tiepida, mani lente, luce bassa.'],['Mani da far vedere','Dalla forma alla tinta, con calma.'],['Via tutto, con dolcezza','Cera al miele, tiepida al punto giusto.'],['Nessuno ti cerca','Un\'ora di olio caldo e pietre calde.']],
 minimo=i=>'da '+eur(Math.min(...RITI[i][4].map(v=>v[2])));
 $('griglia').innerHTML=RITI.map((r,i)=>`<button type="button" data-cat="${i}" style="--a:${COLORI[i][0]};--b:${COLORI[i][1]}"><img src="img/${FOTO[i]}.webp" alt="" loading="lazy"><b>${r[1]}</b><span>${minimo(i)}</span></button>`).join('');
-const listino=()=>{const i=S.cat,r=RITI[i],q=$('listino');q.style.setProperty('--b',COLORI[i][2]);q.style.setProperty('--c',COLORI[i][3]);q.innerHTML=`<div><h3>${r[1]}</h3><p>${r[2]}</p></div><div>${r[4].map((v,j)=>`<button type="button" class="voce" data-k="${i}-${j}" aria-pressed="${S.sel.has(i+'-'+j)}"><div><b>${v[0]}</b><small>${dur(v[1])}</small></div><span>${eur(v[2])}</span><i aria-hidden="true"></i></button>`).join('')}</div>`;for(const b of $('griglia').children)b.setAttribute('aria-pressed',+b.dataset.cat===i)};
+const listino=()=>{const i=S.cat,r=RITI[i],q=$('listino');q.style.setProperty('--b',COLORI[i][2]);q.style.setProperty('--c',COLORI[i][3]);q.innerHTML=`<div><h3>${r[1]}</h3><p>${r[2]}</p><p class="sconto">Dal terzo trattamento in poi hai il 10% di sconto su tutto.</p></div><div>${r[4].map((v,j)=>`<button type="button" class="voce" data-k="${i}-${j}" aria-pressed="${S.sel.has(i+'-'+j)}"><div><b>${v[0]}</b><small>${dur(v[1])}</small></div><span>${eur(v[2])}</span><i aria-hidden="true"></i></button>`).join('')}</div>`;for(const b of $('griglia').children)b.setAttribute('aria-pressed',+b.dataset.cat===i)};
 $('griglia').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=+b.dataset.cat;listino();const y=$('listino').getBoundingClientRect();if(y.top>innerHeight*.72)scrollTo({top:scrollY+y.top-innerHeight*.35,behavior:calmo?'auto':'smooth'})});
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,occhioV=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting&&!calmo)e.target.play().catch(()=>{});else e.target.pause()}),{rootMargin:'15%'});document.querySelectorAll('video').forEach(v=>occhioV.observe(v));
 // ===== percorsi =====
@@ -62,37 +63,45 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)
 function disegna(){
  for(const b of document.querySelectorAll('.voce'))b.setAttribute('aria-pressed',S.sel.has(b.dataset.k));
  const c=conti(),n=S.sel.size,u=indirizzo([...S.sel.keys()],S.colore);for(const a of document.querySelectorAll('[data-prenota]'))a.href=u;
- $('barraT').textContent=n?`${n} ${n===1?'trattamento':'trattamenti'}, ${eur(c.t)}`:'';$('barra').classList.toggle('su',n>0)}
+ $('barraT').innerHTML=n?`${n} ${n===1?'trattamento':'trattamenti'}, ${eur(c.t)}${c.s?'<small>sconto del 10% compreso</small>':''}`:'';const Q=$('quiz').querySelector('[data-esito]');if(Q)Q.href=esito();$('barra').classList.toggle('su',n>0)}
 // ===== da dove comincio =====
-const DOM=[['Da dove comincio?',['Voglio staccare la testa','Voglio una pelle più bella','Voglio mani curate','Ho un evento']],['Quanto tempo hai?',['Un\'ora','Due ore','Tutto il pomeriggio']],['La tua pelle si arrossa facilmente?',['Sì, spesso','No, quasi mai']]],VIA=[['3-0','0-2','3-1'],['0-0','0-2','3-2'],['1-1','1-3','0-2'],['0-1','1-1','3-0','0-3']];let R=[];
-const quiz=()=>{const q=R.length,pt='<div class="punti" aria-hidden="true">'+DOM.map((_,i)=>`<i class="${i<=q?'si':''}"></i>`).join('')+'</div>';if(q<3){$('quiz').innerHTML=pt+`<h2>${DOM[q][0]}</h2><div class="risp">${DOM[q][1].map((x,i)=>`<button type="button" data-r="${i}">${x}</button>`).join('')}</div>`;return}
- let t=[65,125,250][R[1]],l=[];for(let k of VIA[R[0]]){if(!R[2]&&k==='0-0')k='0-1';if(!R[2]&&k==='3-2')k='3-0';const[i,j]=k.split('-'),v=RITI[i][4][j];if(!l.includes(k)&&v[1]<=t){l.push(k);t-=v[1]}}
- $('quiz').innerHTML=`<div class="esito"><h2>Ecco il tuo inizio</h2><ul>${l.map(k=>{const[i,j]=k.split('-'),v=RITI[i][4][j];return`<li><span>${v[0]}</span><span>${dur(v[1])}, ${eur(v[2])}</span></li>`}).join('')}</ul><div class="fila"><a class="btn scuro" target="_blank" href="${indirizzo([...new Set([...S.sel.keys(),...l])],S.colore)}">Prenota questo rituale</a><button class="btn vuoto" type="button" data-rifai>Rifai le domande</button></div></div>`};
-$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){R.push(+b.dataset.r);quiz()}else{R=[];quiz()}});quiz();
+const DOM=[['Da dove comincio?',['Voglio staccare la testa','Voglio una pelle più bella','Voglio mani curate','Ho un evento']],['Quanto tempo hai?',['Un\'ora','Due ore','Tutto il pomeriggio']],['La tua pelle si arrossa facilmente?',['Sì, spesso','No, quasi mai']]],VIA=[['3-0','0-2','3-1'],['0-0','0-2','3-2'],['1-1','1-3','0-2'],['0-1','1-1','3-0','0-3']];let R=[],scelti=[];const esito=()=>indirizzo([...new Set([...S.sel.keys(),...scelti])],S.colore);
+const quiz=()=>{const q=R.length,pt='<div class="punti" aria-hidden="true">'+DOM.map((_,i)=>`<i class="${i<=q?'si':''}"></i>`).join('')+'</div>';if(q<3){$('quiz').innerHTML=pt+`<h2 tabindex="-1">${DOM[q][0]}</h2><div class="risp">${DOM[q][1].map((x,i)=>`<button type="button" data-r="${i}">${x}</button>`).join('')}</div>`;return}
+ let t=[65,125,250][R[1]],l=[];for(let k of VIA[R[0]]){if(!R[2]&&k==='0-0')k='0-1';if(!R[2]&&k==='3-2')k='3-0';const[i,j]=k.split('-'),v=RITI[i][4][j];if(!l.includes(k)&&v[1]<=t){l.push(k);t-=v[1]}}scelti=l;
+ $('quiz').innerHTML=`<div class="esito"><h2 tabindex="-1">Ecco il tuo inizio</h2><ul>${l.map(k=>{const[i,j]=k.split('-'),v=RITI[i][4][j];return`<li><span>${v[0]}</span><span>${dur(v[1])}, ${eur(v[2])}</span></li>`}).join('')}</ul><div class="fila"><a class="btn scuro" target="_blank" data-esito href="${esito()}">Prenota questo rituale</a><button class="btn vuoto" type="button" data-rifai>Rifai le domande</button></div></div>`};
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r)R.push(+b.dataset.r);else R=[];quiz();$('quiz').querySelector('h2').focus({preventScroll:true})});quiz();
 // ===== smalto: la foto neutra si tinge punto per punto =====
 const carica=u=>new Promise((k,n)=>{const i=new Image;i.onload=()=>k(i);i.onerror=n;i.src=u});
-let base=null,masc=null;const bc=$('boccetta').getContext('2d',{willReadFrequently:true});
+const bc=$('boccetta').getContext('2d');
 // colore vero: luce riflessa (versione nera) + luce diffusa (versione bianca) moltiplicata per la tinta
-let nera=null;const LIN=Float32Array.from({length:256},(_,i)=>(i/255)**2.2);
-const tingi=()=>{if(!base)return;const h=TINTE[S.tinta][1],col=[1,3,5].map(i=>LIN[parseInt(h.slice(i,i+2),16)]/.81),o=bc.createImageData(960,1200),a=base.data,b=nera.data,m=masc.data,r=o.data;for(let i=0;i<a.length;i+=4){const k=m[i]/255;for(let c=0;c<3;c++){if(k<.01){r[i+c]=a[i+c];continue}const B=LIN[b[i+c]],v=255*Math.min(1,B+Math.max(0,LIN[a[i+c]]-B)*col[c])**(1/2.2);r[i+c]=a[i+c]*(1-k)+v*k}r[i+3]=255}bc.putImageData(o,0,0)};
+let ZB=null;const LIN=Float32Array.from({length:256},(_,i)=>(i/255)**2.2),GAM=Float32Array.from({length:4096},(_,i)=>255*(i/4095)**(1/2.2)),respiro=()=>new Promise(k=>self.requestIdleCallback?requestIdleCallback(k,{timeout:400}):setTimeout(k,40));
+const tingi=()=>{if(!ZB)return;const h=TINTE[S.tinta][1],col=[1,3,5].map(i=>LIN[parseInt(h.slice(i,i+2),16)]/.81),{a,out,dove,K,B,D}=ZB,r=out.data;for(let j=0,z=0;j<dove.length;j++){const i=dove[j],k=K[j];for(let c=0;c<3;c++,z++){const v=B[z]+D[z]*col[c];r[i+c]=a[i+c]*(1-k)+GAM[v>=1?4095:v*4095|0]*k}}bc.putImageData(out,0,0)};
+// si prepara a piccoli pezzi, per non fermare lo scorrimento, e tiene da parte solo i punti da colorare
+const preparaB=async()=>{const im=await Promise.all(['mani-neutra.webp','mani-maschera.png','mani-nera.webp'].map(f=>carica('img/'+f))),t=document.createElement('canvas'),x=t.getContext('2d',{willReadFrequently:true}),P=[];t.width=960;t.height=1200;for(const i of im){await respiro();x.drawImage(i,0,0,960,1200);P.push(x.getImageData(0,0,960,1200).data)}await respiro();const[a,m,n]=P;let q=0;for(let i=0;i<m.length;i+=4)if(m[i]>2)q++;
+ const dove=new Uint32Array(q),K=new Float32Array(q),B=new Float32Array(q*3),D=new Float32Array(q*3);for(let i=0,j=0;i<m.length;i+=4)if(m[i]>2){dove[j]=i;K[j]=m[i]/255;for(let c=0;c<3;c++){const b=LIN[n[i+c]];B[j*3+c]=b;D[j*3+c]=Math.max(0,LIN[a[i+c]]-b)}j++}await respiro();ZB={a,out:new ImageData(new Uint8ClampedArray(a),960,1200),dove,K,B,D};tingi()};
 $('tinte').innerHTML=TINTE.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${t[0]}" style="background:${t[1]}"></button>`).join('');
 const mettiT=i=>{S.tinta=i;$('tinta').textContent=TINTE[i][0];tingi()};let giroT=0;
 // il colore scelto cola su tutta la sezione e scopre la boccetta nuova
-const scegli=i=>{for(const b of $('tinte').children)b.setAttribute('aria-pressed',+b.dataset.i===i);const t=$('tenda');if(calmo||!t.animate||!base){mettiT(i);return}const k=++giroT;t.getAnimations().forEach(a=>a.cancel());t.style.setProperty('--t',TINTE[i][1]);const w=t.clientWidth;cola(t.firstElementChild,w,w<941?130:220,1,w<941?52:78);t.animate([{transform:'translateY(calc(-100% - 260px))'},{transform:'none'}],{duration:620,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=()=>{if(k!==giroT)return;mettiT(i);t.animate([{transform:'none'},{transform:'translateY(101%)'}],{duration:760,delay:90,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'})}};
+const scegli=i=>{for(const b of $('tinte').children)b.setAttribute('aria-pressed',+b.dataset.i===i);const t=$('tenda');if(calmo||!t.animate||!ZB){mettiT(i);return}const k=++giroT;t.getAnimations().forEach(a=>a.cancel());t.style.setProperty('--t',TINTE[i][1]);const w=t.clientWidth;cola(t.firstElementChild,w,w<941?130:220,w<941?52:78);t.animate([{transform:'translateY(calc(-100% - 260px))'},{transform:'none'}],{duration:620,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=()=>{if(k!==giroT)return;mettiT(i);t.animate([{transform:'none'},{transform:'translateY(101%)'}],{duration:760,delay:90,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'})}};
 $('tinte').addEventListener('click',e=>{const b=e.target.closest('button');if(b)scegli(+b.dataset.i)});
 $('tieni').addEventListener('click',()=>{S.colore=S.tinta;S.sel.set('1-1',RITI[1][4][1]);disegna();$('tieni').textContent='Aggiunto al rituale';setTimeout(()=>$('tieni').textContent='Aggiungi questo colore',2200)});
-new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();Promise.all([carica('img/mani-neutra.webp'),carica('img/mani-maschera.png'),carica('img/mani-nera.webp')]).then(([a,b,n])=>{bc.drawImage(n,0,0,960,1200);nera=bc.getImageData(0,0,960,1200);bc.drawImage(a,0,0,960,1200);base=bc.getImageData(0,0,960,1200);bc.drawImage(b,0,0,960,1200);masc=bc.getImageData(0,0,960,1200);tingi()}).catch(()=>{})},{rootMargin:'900px'}).observe($('smalto'));
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();preparaB().catch(()=>{})},{rootMargin:'350px'}).observe($('smalto'));
 scegli(0);
 // ===== buono regalo =====
 const kc=$('carta').getContext('2d');let sf=null;
 const adatta=(t,f,max,p)=>{let s=p;do{kc.font=s+'px '+f;s-=3}while(kc.measureText(t).width>max&&s>24)};
-const carta=()=>{const c=kc;c.fillStyle='#04201c';c.fillRect(0,0,1600,1000);if(sf)c.drawImage(sf,0,0,1600,1000);const g=c.createLinearGradient(0,0,1000,0);g.addColorStop(0,'#04201cf2');g.addColorStop(1,'#04201c00');c.fillStyle=g;c.fillRect(0,0,1600,1000);c.fillStyle='#fff';c.textBaseline='alphabetic';c.font='64px Ninfeo,serif';c.fillText('Ninfea',90,140);adatta($('per').value||'…','Ninfeo,serif',860,170);c.fillText($('per').value||'…',86,470);c.font='400 42px Sans,sans-serif';c.fillText($('dedica').value,90,560);c.fillText('Da '+($('da').value||'…'),90,870);c.fillStyle='#f4b3bb';c.font='110px Ninfeo,serif';c.textAlign='right';c.fillText(S.importo+' €',1510,150);c.textAlign='left'};
+const carta=()=>{const c=kc;c.fillStyle='#04201c';c.fillRect(0,0,1600,1000);if(sf)c.drawImage(sf,0,0,1600,1000);const g=c.createLinearGradient(0,0,1000,0);g.addColorStop(0,'#04201cf2');g.addColorStop(1,'#04201c00');c.fillStyle=g;c.fillRect(0,0,1600,1000);c.fillStyle='#fff';c.textBaseline='alphabetic';c.font='64px Ninfeo,serif';c.fillText('Ninfea',90,140);adatta($('per').value||'…','Ninfeo,serif',690,170);c.fillText($('per').value||'…',86,470);adatta($('dedica').value,'Sans,sans-serif',690,42);c.fillText($('dedica').value,90,560);c.font='400 42px Sans,sans-serif';c.fillText('Da '+($('da').value||'…'),90,870);c.fillStyle='#f4b3bb';c.font='110px Ninfeo,serif';c.textAlign='right';c.fillText(S.importo+' €',1510,150);c.textAlign='left'};
 const VAL=[40,60,100,150];const importi=()=>{$('importi').innerHTML=VAL.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===S.importo}">${v} €</button>`).join('');$('chiedi').href=wa(`Ciao Ninfea! Vorrei un buono regalo da ${S.importo} € per ${$('per').value||'…'}, da parte di ${$('da').value||'…'}. Dedica: ${$('dedica').value}`);carta()};
 $('importi').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.importo=+b.dataset.v;importi()}});for(const i of['per','da','dedica'])$(i).addEventListener('input',importi);
-$('scarica').addEventListener('click',()=>$('carta').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='buono-ninfea.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png'));
+const dito=matchMedia('(pointer:coarse)').matches,dentroApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent);
+$('scarica').addEventListener('click',()=>$('carta').toBlob(async b=>{if(!b)return;const f=new File([b],'buono-ninfea.png',{type:'image/png'}),u=URL.createObjectURL(b);
+ // sul telefono apre il pannello per salvarlo o mandarlo; dentro Facebook e Instagram, se non si puo', si salva tenendo premuto
+ if(dito&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+ if(dito&&dentroApp&&$('salva').showModal){$('foto').src=u;$('salva').showModal();return}
+ const a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)},'image/png'));
 $('chiedi').style.color='inherit';importi();document.fonts?.ready.then(carta);carica('img/buono.webp').then(i=>{sf=i;carta()}).catch(()=>{});
 // ===== orari =====
-{const o=new Date,g=o.getDay(),h=o.getHours()+o.getMinutes()/60,f=ORARI[g];$('orari').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===g?'oggi':''}"><td>${GG[i]}</td><td>${ORARI[i]?ORARI[i].map(x=>x+':00').join(' – '):'Chiuso'}</td></tr>`).join('');if(f&&h>=f[0]&&h<f[1])$('stato').textContent=`Adesso siamo aperte, fino alle ${f[1]}:00.`;else{let n=f&&h<f[0]?0:1;while(!ORARI[(g+n)%7])n++;$('stato').textContent=`Adesso siamo chiuse. Riapriamo ${n===0?'oggi':n===1?'domani':GG[(g+n)%7].toLowerCase()} alle ${ORARI[(g+n)%7][0]}:00.`}}
+{const o=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'})),g=o.getDay(),h=o.getHours()+o.getMinutes()/60,f=orarioDi(o);$('orari').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===g?'oggi':''}"><td>${GG[i]}</td><td>${ORARI[i]?ORARI[i].map(x=>x+':00').join(' – '):'Chiuso'}</td></tr>`).join('');if(f&&h>=f[0]&&h<f[1])$('stato').textContent=`Adesso siamo aperte, fino alle ${f[1]}:00.`;else{let n=f&&h<f[0]?0:1,d;for(;;n++){d=new Date(o);d.setDate(o.getDate()+n);if(orarioDi(d))break}$('stato').textContent=`Adesso siamo chiuse. Riapriamo ${n===0?'oggi':n===1?'domani':n<7?GG[d.getDay()].toLowerCase():d.toLocaleDateString('it-IT',{day:'numeric',month:'long'})} alle ${orarioDi(d)[0]}:00.`}}
 // ===== le sezioni entrano in movimento =====
 if(!calmo){const oc=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');oc.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
 for(const h of document.querySelectorAll('.sez h2')){h.innerHTML=h.textContent.split(' ').map((w,k)=>`<span class="par"><span style="--k:${k}">${w}</span></span>`).join(' ');h.classList.add('sale');oc.observe(h)}
@@ -104,49 +113,115 @@ const incl=()=>{requestAnimationFrame(incl);const q=ct.getBoundingClientRect();i
 const menu=$('menu'),voci=$('voci'),apri=v=>{voci.classList.toggle('aperto',v);menu.setAttribute('aria-expanded',v)};
 menu.addEventListener('click',()=>apri(!voci.classList.contains('aperto')));voci.addEventListener('click',e=>e.target.closest('a')&&apri(false));document.addEventListener('click',e=>!e.target.closest('header')&&apri(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&voci.classList.contains('aperto')){apri(false);menu.focus()}});
 // ===== vetrina: gira da sola, e scorrendo il prodotto scende nella sua casella =====
-const N=4,vet=$('inizio'),mo=(a,n)=>((a%n)+n)%n,lim=(v,a,b)=>Math.min(b,Math.max(a,v));
+const N=4,vet=$('inizio'),testata=document.querySelector('header'),DET=vet.querySelector('.detto'),FAR=vet.querySelector('.fare'),
+ mo=(a,n)=>((a%n)+n)%n,lim=(v,a,b)=>Math.min(b,Math.max(a,v)),curva=(v,a,b)=>{v=lim((v-a)/(b-a),0,1);return v*v*(3-2*v)};
 $('sfondi').innerHTML=COLORI.map(c=>`<div style="--b:${c[1]};background:radial-gradient(circle at 50% 42%,${c[0]},${c[1]} 80%)"></div>`).join('');
 $('parole').innerHTML=PAROLE.map(p=>`<div>${[...p].map((l,k)=>`<span style="--k:${k}">${l}</span>`).join('')}</div>`).join('');
 $('volo').innerHTML=FOTO.map(()=>'<canvas width="720" height="720"></canvas>').join('');
-const SF=[...$('sfondi').children],PA=[...$('parole').children],VO=[...$('volo').children],CASE=[...$('griglia').querySelectorAll('img')];
-const DET=document.querySelector('.detto'),FAR=document.querySelector('.fare');let primo=true,qs=0,W=0,H=0,L=0,cy=0,pos=0,meta=0,vel=0,cur=-1,mx=0,my=0,sx=0,sy=0,giu=null,ult=performance.now(),mosso=ult,ca=[];
-const misura=()=>{W=vet.clientWidth;H=vet.clientHeight;const tel=W<=940,y0=vet.getBoundingClientRect().top+scrollY;L=tel?Math.min(W*1.22,H*.66):Math.min(H*1.12,W*.66);cy=H*(tel?.415:.49);preparaCola();const v=$('volo').style;v.top=vet.offsetTop+'px';for(const i of VO)i.style.width=L+'px';const GR=$('griglia'),g=GR.getBoundingClientRect();ca=CASE.map(i=>{const w=i.offsetWidth;return{x:i.parentElement.offsetLeft+i.offsetLeft+w/2,y:g.top+scrollY-y0+i.parentElement.offsetTop-GR.offsetTop+i.offsetTop+w/2,w}})};
-// il film: colore sopra, trasparenza sotto; la scheda grafica li unisce
-const TINTA=[[.88,.59,.54],[.78,.12,.2],[.9,.58,.2],[.07,.33,.26]],ctx=VO.map(c=>c.getContext('2d')),film=[],gv=document.createElement('canvas');gv.width=gv.height=720;const gl=calmo?null:gv.getContext('webgl',{premultipliedAlpha:true,preserveDrawingBuffer:true});let lT,lZ;
-FOTO.forEach((f,i)=>{const m=new Image;m.onload=()=>{if(!film[i]?.va)ctx[i].drawImage(m,0,0,720,720)};m.src=`img/${f}.webp`});
-if(gl){const sh=(t,c)=>{const q=gl.createShader(t);gl.shaderSource(q,c);gl.compileShader(q);return q},pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec3 k,z;void main(){vec2 u=z.xy+(vec2(v.x,1.-v.y)*.996+.002)*z.z;float a=smoothstep(.03,.97,texture2D(t,vec2(u.x,.5+u.y*.5)).r);vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb-k*(1.-a);gl_FragColor=vec4(clamp(c,0.,1.)*step(.004,a),a);}'));gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);lT=gl.getUniformLocation(pr,'k');lZ=gl.getUniformLocation(pr,'z');gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.viewport(0,0,720,720)}
-const nuovoFilm=u=>{const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;for(const a of['muted','playsinline','webkit-playsinline','loop'])v.setAttribute(a,'');v.preload='auto';v.disableRemotePlayback=true;v.tabIndex=-1;v.src=u;let prove=0;v.addEventListener('error',()=>{if(prove++<3)setTimeout(()=>v.load(),600*prove)});$('proiettore').append(v);v.load();const f={v,nuovo:false,va:false,p:0,u:0};if(v.requestVideoFrameCallback){const g=()=>{f.nuovo=true;v.requestVideoFrameCallback(g)};v.requestVideoFrameCallback(g)}else f.vecchio=true;return f},pronto=f=>{if(f.v.readyState<2)return false;if(f.vecchio){const n=performance.now();if(f.v.paused||n-f.u<32)return false;f.u=n;return true}const n=performance.now(),k=f.nuovo;f.nuovo=false;if(k)f.u=n;else if(!f.v.paused){f.u||=n;if(n-f.u>600)f.vecchio=true}else f.u=0;return k},avvia=f=>{const n=performance.now();if(f.v.paused&&n-f.p>350){f.p=n;f.v.play().catch(()=>{})}};
+const SF=[...$('sfondi').children],PA=[...$('parole').children],VO=[...$('volo').children],CARTE=[...$('griglia').children],CASE=CARTE.map(b=>b.querySelector('img')),ctx=VO.map(c=>c.getContext('2d'));
+let W=0,H=0,L=0,cx=0,cy=0,ca=[],testoY=0,chiave='',                        // misure
+ pos=0,meta=0,vel=0,cur=-1,giu=null,mosso=0,       // giro dei prodotti
+ qs=0,primo=true,atterrato=false,                  // discesa, ammorbidita
+ fonte=0,ponte=false,                              // chi disegna il prodotto: 0 il suo filmato, 1 quello della griglia
+ mx=0,my=0,sx=0,sy=0,ult=performance.now(),fatica=.016,scarto=0,lenti=0,prova=0,prima=0,alta=true,LATO=720,LC=400;
+// dove comincia il testo piu' alto fra le quattro schermate: il prodotto non lo copre mai
+const cercaTesto=()=>{const k=[W,H,document.fonts?.status].join();if(k===chiave)return;chiave=k;const t=$('vT').textContent,f=$('vF').textContent;testoY=1e9;for(const q of FRASI){$('vT').textContent=q[0];$('vF').textContent=q[1];testoY=Math.min(testoY,DET.offsetTop)}$('vT').textContent=t;$('vF').textContent=f};
+const misura=()=>{W=vet.clientWidth;H=vet.clientHeight;const tel=W<=940,lato=tel&&H<430&&W>H,y0=vet.getBoundingClientRect().top+scrollY,px=Math.min(devicePixelRatio||1,3);cercaTesto();
+ if(lato){L=Math.min(H*1.02,W*.5);cx=W*.73;cy=H*.55}else if(tel){L=Math.min(W*1.22,H*.66,(testoY-70)/.84);cx=W/2;cy=Math.min(H*.415,testoY-6-L*.43)}else{L=Math.min(H*1.12,W*.66,(H-82)/.84);cx=W/2;cy=Math.max(H*.49,72+L*.41)}
+ preparaCola();const v=$('volo').style;v.top=vet.offsetTop+'px';for(const i of VO)i.style.width=L+'px';
+ const GR=$('griglia'),g=GR.getBoundingClientRect();ca=CASE.map(i=>{const w=i.offsetWidth,b=i.parentElement;return{x:b.offsetLeft+i.offsetLeft+w/2,y:g.top+scrollY-y0+b.offsetTop-GR.offsetTop+i.offsetTop+w/2,w}});
+ LATO=alta?lim(Math.round(L*px/60)*60,720,tel?1080:1440):720;LC=alta?lim(Math.round(ca[0].w*px/40)*40,400,720):400};
+// ===== i filmati: sopra il colore, sotto la trasparenza; la scheda grafica li unisce e li rende nitidi =====
+const TINTA=[[.88,.59,.54],[.78,.12,.2],[.9,.58,.2],[.07,.33,.26]],film=[],tela=document.createElement('canvas');tela.width=tela.height=720;
+const gl=calmo?null:tela.getContext('webgl',{antialias:false,depth:false,preserveDrawingBuffer:true});let U={},TX=[],vivo=false;
+const montaGL=()=>{const sh=(t,c)=>{const q=gl.createShader(t);gl.shaderSource(q,c);gl.compileShader(q);return q},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 v;uniform sampler2D t;uniform vec3 k,z;uniform vec2 d;uniform float n;
+#define T(X,Y,P) q=vec2(X,Y);c+=texture2D(t,q).rgb*(P);a+=texture2D(t,q+vec2(0.,.5)).r*(P);
+void main(){vec2 u=z.xy+(vec2(v.x,1.-v.y)*.996+.002)*z.z,p=vec2(u.x,u.y*.5),q;vec3 c=vec3(0.);float a=0.;
+if(n<.5){T(p.x,p.y,1.)}else{vec2 s=p*d,b=floor(s-.5)+.5,f=s-b,g=f*f,h=g*f,w0=-.8*(h-2.*g+f),w2=-1.2*h+1.4*g+.8*f,w3=-.8*(g-h),w=1.2*h-2.2*g+1.+w2,m=(b+w2/w)/d,l=(b-1.)/d,r=(b+2.)/d;
+T(l.x,l.y,w0.x*w0.y)T(m.x,l.y,w.x*w0.y)T(r.x,l.y,w3.x*w0.y)T(l.x,m.y,w0.x*w.y)T(m.x,m.y,w.x*w.y)T(r.x,m.y,w3.x*w.y)T(l.x,r.y,w0.x*w3.y)T(m.x,r.y,w.x*w3.y)T(r.x,r.y,w3.x*w3.y)}
+a=smoothstep(.03,.97,a);gl_FragColor=vec4(clamp(c-k*(1.-a),0.,1.)*step(.004,a),a);}`));
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ for(const n of['k','z','d','n'])U[n]=gl.getUniformLocation(pr,n);
+ TX=[0,1].map(()=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);return x});vivo=true};
+// se il telefono toglie la memoria alla scheda grafica (succede tornando da un'altra app) l'ultima immagine resta, poi si riparte
+if(gl){montaGL();tela.addEventListener('webglcontextlost',e=>{e.preventDefault();vivo=false});tela.addEventListener('webglcontextrestored',montaGL)}
+const carico=(f,x)=>{if(!vivo||gl.isContextLost())return false;try{gl.bindTexture(gl.TEXTURE_2D,TX[x]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,f.v);return true}catch{return false}};
+const stampa=(i,cx,l,x)=>{if(!vivo||gl.isContextLost())return;if(tela.width<l)tela.width=tela.height=l;const c=cx.canvas;gl.bindTexture(gl.TEXTURE_2D,TX[x]);gl.viewport(0,0,l,l);gl.uniform3fv(U.k,TINTA[i]);gl.uniform3fv(U.z,x?[i%2*.5,(i>>1)*.5,.5]:[0,0,1]);gl.uniform2fv(U.d,x?[800,1600]:[720,1440]);gl.uniform1f(U.n,alta?1:0);gl.drawArrays(gl.TRIANGLES,0,3);
+ if(c.width!==l)c.width=c.height=l;else cx.clearRect(0,0,l,l);cx.drawImage(tela,0,tela.height-l,l,l,0,0,l,l)};
+const nuovoFilm=u=>{const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;for(const a of['muted','playsinline','webkit-playsinline','loop'])v.setAttribute(a,'');v.preload='auto';v.disableRemotePlayback=true;v.tabIndex=-1;v.src=u;let prove=0;v.addEventListener('error',()=>{if(prove++<3)setTimeout(()=>v.load(),600*prove)});$('proiettore').append(v);v.load();
+ const f={v,nuovo:false,va:false,p:0,u:0,q:-1,s:0,c:-1,b:0,w:0,r:0};if(v.requestVideoFrameCallback){const g=()=>{f.nuovo=true;v.requestVideoFrameCallback(g)};v.requestVideoFrameCallback(g)}else f.vecchio=true;return f};
+// vero quando il filmato ha un'immagine nuova da mostrare
+const pronto=f=>{const n=performance.now();if(f.v.readyState<2||f.v.seeking)return false;if(f.vecchio){if(f.v.paused||n-f.u<32||f.v.currentTime===f.q)return false;f.u=n;f.q=f.v.currentTime;return true}const k=f.nuovo;f.nuovo=false;if(k)f.u=n;else if(!f.v.paused){f.u||=n;if(n-f.u>600)f.vecchio=true}else f.u=0;return k};
+// parte solo quando ha finito di saltare al punto giusto; se un filmato gia' scaricato si inceppa, lo si sveglia: prima pausa e via, poi lo si ricarica
+const scaricato=v=>{const t=Math.min(v.currentTime+.3,(v.duration||0)-.05);for(let i=0;i<v.buffered.length;i++)if(v.buffered.start(i)<=t&&v.buffered.end(i)>=t)return true;return false};
+const avvia=f=>{const n=performance.now(),v=f.v;if(v.seeking&&n-f.s<300)return;if(v.paused){if(n-f.p>350){f.p=n;v.play().catch(()=>{})}f.c=-1;return}
+ if(v.currentTime!==f.c){f.c=v.currentTime;f.b=n;if(f.w&&n-f.r>3000)f.w=0}else if(n-f.b>700+900*f.w&&scaricato(v)){f.b=f.r=n;f.p=0;if(f.w++%2)v.load();else v.pause()}},ferma=f=>{if(f){f.c=-1;if(!f.v.paused)f.v.pause()}},salta=(f,t)=>{f.nuovo=false;f.s=performance.now();try{f.v.currentTime=t%(f.v.duration||4.8)}catch{}};
 const accendi=i=>{if(gl&&!film[i])film[i]=nuovoFilm(`video/${FOTO[i]}-gira.mp4`)};
-const carico=f=>{try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,f.v);return true}catch{return false}},stampa=(i,cx,L,zona)=>{gl.viewport(0,0,L,L);gl.uniform3fv(lT,TINTA[i]);gl.uniform3fv(lZ,zona);gl.drawArrays(gl.TRIANGLES,0,3);cx.clearRect(0,0,L,L);cx.drawImage(gv,0,720-L,L,L,0,0,L,L)};
+FOTO.forEach((f,i)=>{const m=new Image;m.onload=()=>{if(!film[i]?.va)ctx[i].drawImage(m,0,0,ctx[i].canvas.width,ctx[i].canvas.width)};m.src=`img/${f}.webp`});
 // nella griglia un solo filmato contiene tutti e quattro i prodotti
 let gri=null,inVista=false;const MC=gl?CASE.map(im=>{const c=document.createElement('canvas');c.width=c.height=400;c.className='giro';im.after(c);return c.getContext('2d')}):[];
-if(gl)new IntersectionObserver(e=>{inVista=e[0].isIntersecting;if(inVista)gri??=nuovoFilm('video/griglia.mp4');else gri?.v.pause()},{rootMargin:'300px'}).observe($('griglia'));
-const giraGriglia=i0=>{if(!gri||!inVista)return;const F=film[i0]?.v;if(!gri.insieme&&gri.v.readyState>0){gri.insieme=true;if(F&&!F.paused&&F.currentTime)try{gri.v.currentTime=(F.currentTime+.08)%4.8}catch{}}avvia(gri);if(!pronto(gri)||!carico(gri))return;for(let i=0;i<N;i++)stampa(i,MC[i],400,[i%2*.5,(i>>1)*.5,.5]);if(!gri.va){gri.va=true;CASE.forEach(c=>c.classList.add('via'))}};
-for(const ev of['touchend','click'])addEventListener(ev,()=>{for(const f of[...film,gri])if(f)f.p=0},{passive:true});
-let fatica=.016,alterna=0;const proietta=(i,vista)=>{const f=film[i];if(!f)return;if(!vista){if(!f.v.paused)f.v.pause();return}avvia(f);if(pronto(f)&&(fatica<.021||qs===0||(alterna^=1))&&carico(f)){stampa(i,ctx[i],720,[0,0,1]);f.va=true}};
+if(gl)new IntersectionObserver(e=>{inVista=e[0].isIntersecting;if(inVista)gri??=nuovoFilm('video/griglia.mp4');else ferma(gri)},{rootMargin:'300px'}).observe($('griglia'));
+// al primo tocco i filmati ripartono anche se il telefono li teneva fermi
+for(const ev of['touchend','click'])addEventListener(ev,()=>{const f=fonte?gri:film[mo(Math.round(meta),N)];if(f&&f.v.paused)f.v.play().catch(()=>{});for(const g of[...film,gri])if(g)g.p=0},{passive:true});
+// un filmato grande alla volta: durante la discesa il suo, dall'arrivo in poi quello della griglia, sempre allo stesso punto del giro
+const proietta=(i0,atterra)=>{const F=film[i0];
+ if(gri&&inVista&&(fonte||qs>.8)){if(!gri.insieme&&gri.v.readyState>0){gri.insieme=true;if(F&&!F.v.paused)salta(gri,F.v.currentTime+.08)}avvia(gri);
+  if(pronto(gri)&&carico(gri,1)){for(let i=0;i<N;i++)stampa(i,MC[i],LC,1);if(!gri.va){gri.va=true;CARTE.forEach(c=>c.classList.add('viva'))}if(!fonte&&qs>.86){fonte=1;ponte=false}if(fonte&&!atterra)stampa(i0,ctx[i0],LATO,1)}}
+ else if(gri&&!fonte){ferma(gri);gri.insieme=false}
+ if(fonte&&F){if(qs<.74){if(!ponte){ponte=true;salta(F,gri.v.currentTime+.1)}avvia(F);if(pronto(F)&&carico(F,0)){stampa(i0,ctx[i0],LATO,0);F.va=true;fonte=0;ponte=false}}else{ponte=false;ferma(F)}}};
+let alterna=0;const mostraFilm=(i,vista)=>{const f=film[i];if(!f)return;if(!vista){ferma(f);return}avvia(f);if(pronto(f)&&(fatica<.021||scarto<.004||qs===0||(alterna^=1))&&carico(f,0)){stampa(i,ctx[i],LATO,0);f.va=true}};
 // ===== colate: gocce che scendono dal bordo di una sezione =====
 const COL=Array.from({length:26},(_,k)=>{const q=n=>{const x=Math.sin(k*127.1+n*311.7)*43758.5;return x-Math.floor(x)};return{c:(k+.5+(q(1)-.5)*.5),r:.20+q(2)*.17,l:q(3)**1.5,v:.6+q(4)*.8}});
-const cola=(svg,W,alt,q,passo)=>{const n=Math.min(26,Math.ceil(W/passo));let d=`M0 -2V10`,g='';for(let k=0;k<n;k++){const o=COL[k],r=o.r*passo,c=o.c*W/n,L=10+r*1.2+alt*o.l*Math.min(1,q*o.v)+Math.sin(performance.now()/900+k)*2,f=r*.75;d+=`L${c-r-f} 10Q${c-r} 10 ${c-r} ${10+f}V${L}A${r} ${r} 0 0 0 ${c+r} ${L}V${10+f}Q${c+r} 10 ${c+r+f} 10`;if(L>10+f+r)g+=`M${c-r*.45} ${10+f}V${L}`}svg.children[0].setAttribute('d',d+`L${W} 10V-2Z`);svg.children[1].setAttribute('d',g)};
+const cola=(svg,W,alt,passo)=>{const n=Math.min(26,Math.ceil(W/passo));let d=`M0 -2V10`,g='';for(let k=0;k<n;k++){const o=COL[k],r=o.r*passo,c=o.c*W/n,L=10+r*1.2+alt*o.l*Math.min(1,o.v),f=r*.75;d+=`L${c-r-f} 10Q${c-r} 10 ${c-r} ${10+f}V${L}A${r} ${r} 0 0 0 ${c+r} ${L}V${10+f}Q${c+r} 10 ${c+r+f} 10`;if(L>10+f+r)g+=`M${c-r*.45} ${10+f}V${L}`}svg.children[0].setAttribute('d',d+`L${W} 10V-2Z`);svg.children[1].setAttribute('d',g)};
+// quelle dell'apertura sono strisce gia' pronte che scivolano fuori da sotto, senza ridisegnare
 let strisce=[],colaW=0;
-const preparaCola=()=>{if(colaW===W)return;colaW=W;const passo=W<941?52:78,alt=W<941?150:250,n=Math.min(26,Math.ceil(W/passo));let d='M0 -2V10',h='';strisce=[];for(let k=0;k<n;k++){const o=COL[k],R=o.r*passo,c=o.c*W/n,f=R*.75,L=12+R*2+f+alt*o.l;d+=`L${c-R-f} 10Q${c-R} 10 ${c-R} ${10+f}V${12+f}H${c+R}V${10+f}Q${c+R} 10 ${c+R+f} 10`;h+=`<i style="left:${c-R}px;width:${2*R}px;height:${L}px"></i>`;strisce.push({L:L-8-f,v:o.v})}$('cola').innerHTML=`<svg class="cola"><path d="${d}L${W} 10V-2Z"/></svg>`+h;[...$('cola').querySelectorAll('i')].forEach((e,k)=>strisce[k].e=e)};
+const preparaCola=()=>{if(colaW===W)return;colaW=W;const passo=W<941?52:78,alt=W<941?150:Math.min(250,W*.17),n=Math.min(26,Math.ceil(W/passo));let d='M0 -2V10',h='';strisce=[];for(let k=0;k<n;k++){const o=COL[k],R=o.r*passo,c=o.c*W/n,f=R*.75,L=12+R*2+f+alt*o.l;d+=`L${c-R-f} 10Q${c-R} 10 ${c-R} ${10+f}V${12+f}H${c+R}V${10+f}Q${c+R} 10 ${c+R+f} 10`;h+=`<i style="left:${c-R}px;width:${2*R}px;height:${L}px"></i>`;strisce.push({L:L-8-f,v:o.v})}$('cola').innerHTML=`<svg class="cola"><path d="${d}L${W} 10V-2Z"/></svg>`+h;[...$('cola').querySelectorAll('i')].forEach((e,k)=>strisce[k].e=e)};
 const muoviCola=q=>{for(const o of strisce){const z=Math.round((Math.min(1,q*o.v)-1)*o.L*2)/2;if(z!==o.z){o.z=z;o.e.style.transform=`translate3d(0,${z}px,0)`}}};
-const testi=i=>{if(i===cur)return;cur=i;PA.forEach((e,k)=>e.classList.toggle('su',k===i));$('cola').style.setProperty('--t',COLORI[i][1]);vet.style.backgroundColor=COLORI[i][1];$('vT').textContent=FRASI[i][0];$('vF').textContent=FRASI[i][1];$('vE').textContent=minimo(i);document.querySelector('meta[name=theme-color]').content=COLORI[i][1];for(const e of vet.querySelectorAll('.detto,.fare')){e.classList.remove('cambia');void e.offsetWidth;e.classList.add('cambia')}S.cat=i;listino()};
-const vai=n=>{meta=n;mosso=performance.now();testi(mo(Math.round(n),N))};
-const giro=t=>{requestAnimationFrame(giro);const dt=Math.min(.04,(t-ult)/1000);ult=t;fatica+=(dt-fatica)*.08;const y=scrollY,i0=mo(Math.round(meta),N),c=ca[i0],arrivo=Math.max(60,c.y-H*.62),q=lim(y/arrivo,0,1);if(y>arrivo+H*1.6){film.forEach(f=>f&&!f.v.paused&&f.v.pause());giraGriglia();return}if(primo){primo=false;qs=q}qs+=(q-qs)*(calmo?1:1-Math.exp(-dt*(12+26*Math.abs(q-qs)+(q>=1?6:0))));if(Math.abs(q-qs)<.0008)qs=q;muoviCola(lim(qs*arrivo/(H*.8),0,1));
- if(!giu?.ok){vel+=((meta-pos)*60-vel*13)*dt;pos+=vel*dt;if(calmo){pos=meta;vel=0}}
- sx+=(mx-sx)*Math.min(1,dt*5);sy+=(my-sy)*Math.min(1,dt*5);const e=qs*qs*(3-2*qs),liscio=(a,b)=>{const v=lim((qs-a)/(b-a),0,1);return v*v*(3-2*v)},via=liscio(0,.5),entra=liscio(.7,1),stringi=liscio(0,.82),lato=Math.max(c.x,W*(W<941?.76:.49));
- const atterrato=qs>=1&&(!gl||!!gri?.va);if(qs>.86)giraGriglia(i0);else if(gri){if(!gri.v.paused)gri.v.pause();gri.insieme=false}const vf=lim(1-qs*2.6,0,1);DET.style.opacity=FAR.style.opacity=vf;DET.style.visibility=FAR.style.visibility=vf?'':'hidden';
- for(let i=0;i<N;i++){const d=mo(i-pos+N/2,N)-N/2,v=Math.abs(d)<.98;PA[i].style.visibility=v?'':'hidden';const vis=v&&(i===i0?!atterrato:qs<.02);VO[i].style.visibility=vis?'':'hidden';if(gl)proietta(i,vis);CASE[i].parentElement.classList.toggle('attesa',i===i0&&!atterrato);SF[i].style.opacity=lim(1.5-Math.abs(d)*2,0,1);SF[i].style.zIndex=Math.abs(d)<.5?1:0;if(!v)continue;
-  const a=calmo?0:t/1000+i*2,k=i===i0?e:0,gx=W/2+d*W*(W<941?1.2:.95)+sx*26,gy=cy+Math.sin(a)*9+sy*16,z=i===i0?stringi:0,s=(1-Math.abs(d)*.2)*(1-z)+c.w/L*z,px=i===i0?(gx+(lato-gx)*via)*(1-entra)+c.x*entra:gx;
-  PA[i].style.opacity=lim(1.2-Math.abs(d)*2,0,1);PA[i].style.transform=`translate(${d*W*.25-sx*14}px,${qs*arrivo*.25}px)`;
+// ===== testi e listino seguono il prodotto; il listino si riscrive a movimento finito =====
+let daFare=0;const aggiorna=()=>{if(!daFare)return;clearTimeout(daFare);daFare=0;listino()};
+const testi=i=>{if(i===cur)return;cur=i;PA.forEach((e,k)=>e.classList.toggle('su',k===i));$('cola').style.setProperty('--t',COLORI[i][1]);vet.style.backgroundColor=COLORI[i][1];$('vT').textContent=FRASI[i][0];$('vF').textContent=FRASI[i][1];$('vE').textContent=minimo(i);document.querySelector('meta[name=theme-color]').content=COLORI[i][1];for(const e of[DET,FAR]){e.classList.remove('cambia');void e.offsetWidth;e.classList.add('cambia')}S.cat=i;clearTimeout(daFare);daFare=setTimeout(aggiorna,900)};
+const vai=n=>{meta=n;mosso=performance.now();const i=mo(Math.round(n),N);accendi(i);testi(i)};
+// ===== ogni istante =====
+const giro=t=>{requestAnimationFrame(giro);const vero=lim((t-ult)/1000,0,.25),dt=Math.min(.04,vero);ult=t;fatica+=(vero-fatica)*.07;scarto+=(Math.abs(vero-fatica)-scarto)*.07;
+ const y=Math.max(0,scrollY),i0=mo(Math.round(meta),N),c=ca[i0],arrivo=Math.max(60,c.y-H*.62),q=lim(y/arrivo,0,1);
+ if(y>arrivo+H*1.6){qs=1;primo=false;film.forEach(ferma);return}
+ // se il telefono resta indietro provo una resa piu' leggera: se non cambia nulla (risparmio energetico) torno a quella nitida
+ if(prova<2&&t>3000){lenti=prova||fatica>.026?lenti+vero:0;if(lenti>1.4){lenti=0;if(!prova){prova=1;prima=fatica;alta=false;misura()}else{prova=2;if(fatica>prima*.85){alta=true;misura()}}}}
+ if(primo){primo=false;qs=q}qs+=(q-qs)*(calmo?1:1-Math.exp(-vero*(12+26*Math.abs(q-qs)+(q>=1?6:0))));if(Math.abs(q-qs)<.0008)qs=q;
+ if(!giu?.ok){const n=Math.ceil(vero/.012)||1,h=vero/n;for(let k=0;k<n;k++){vel+=((meta-pos)*60-vel*13)*h;pos+=vel*h}if(calmo){pos=meta;vel=0}}
+ sx+=(mx-sx)*Math.min(1,dt*5);sy+=(my-sy)*Math.min(1,dt*5);muoviCola(lim(qs*arrivo/(H*.8),0,1));
+ const era=atterrato;atterrato=qs>=1&&(!gl||(!!fonte&&!!gri?.va));if(gl)proietta(i0,atterrato);if(era&&!atterrato&&fonte)stampa(i0,ctx[i0],LATO,1);
+ const e=curva(qs,0,1),via=curva(qs,0,.5),entra=curva(qs,.7,1),stringi=curva(qs,0,.82),lato=Math.max(c.x,W*(W<941?.76:.49)),vf=lim(1-qs*2.6,0,1);
+ for(const z of[DET,FAR]){z.style.opacity=vf;z.style.visibility=vf?'':'hidden'}
+ for(let i=0;i<N;i++){const io=i===i0,d=mo(i-pos+N/2,N)-N/2,v=Math.abs(d)<.98,vis=v&&(io?!atterrato:qs<.3);
+  PA[i].style.visibility=v?'':'hidden';VO[i].style.visibility=vis?'':'hidden';if(gl&&!(io&&fonte))mostraFilm(i,vis);
+  CARTE[i].classList.toggle('attesa',io&&!atterrato);SF[i].style.opacity=lim(1.5-Math.abs(d)*2,0,1);SF[i].style.zIndex=Math.abs(d)<.5?1:0;if(!v)continue;
+  const a=calmo?0:t/1000+i*2,k=io?e:0,gx=cx+d*W*(W<941?1.2:.95)+sx*26,gy=cy+Math.sin(a)*9+sy*16,z=io?stringi:0,s=(1-Math.abs(d)*.2)*(1-z)+c.w/L*z,px=io?(gx+(lato-gx)*via)*(1-entra)+c.x*entra:gx;
+  PA[i].style.opacity=lim(1.2-Math.abs(d)*2,0,1);PA[i].style.transform=`translate(${d*W*.25-sx*14}px,${qs*arrivo*.25}px)`;VO[i].style.opacity=io?1:lim(1-qs*4,0,1);
   VO[i].style.transform=`translate(${px-L/2}px,${gy*(1-k)+c.y*k-L/2}px) rotate(${(d*28+lim(vel,-4,4)*1.5+Math.sin(a*.6)*1.3)*(1-k)+Math.sin(k*Math.PI)*12}deg) scale(${s})`}};
-vet.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')||scrollY>40)return;giu={x:e.clientX,y:e.clientY,u:e.clientX,t:e.timeStamp,p:Math.round(meta),v:0,ok:e.pointerType==='mouse'}});
+// ===== gesti: di lato solo se il dito va davvero di lato; se la pagina scorre non cambia nulla =====
+vet.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,a')||scrollY>40)return;giu={x:e.clientX,y:e.clientY,u:e.clientX,t:e.timeStamp,p:Math.round(meta),v:0,ok:e.pointerType==='mouse'}});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&W>940){mx=e.clientX/W*2-1;my=e.clientY/H*2-1}if(!giu)return;if(!giu.ok){const ax=Math.abs(e.clientX-giu.x),ay=Math.abs(e.clientY-giu.y);if(ay>10&&ay>=ax){giu=null;return}if(ax<10)return;giu.ok=true;giu.x=giu.u=e.clientX;giu.t=e.timeStamp;return}giu.v=(e.clientX-giu.u)/W/Math.max(.004,(e.timeStamp-giu.t)/1000);giu.u=e.clientX;giu.t=e.timeStamp;pos=giu.p-(e.clientX-giu.x)/W*1.05},{passive:true});
-const lascia=()=>{if(!giu)return;const g=giu;giu=null;if(!g.ok)return;vel=-g.v;const d=pos-g.p,b=Math.round(g.p);vai(Math.abs(d)>.12||Math.abs(g.v)>.6?b+Math.sign(d||-g.v):b)};addEventListener('pointerup',lascia);addEventListener('pointercancel',()=>{if(giu?.ok)vai(giu.p);giu=null});
-$('prima').onclick=()=>vai(Math.round(meta)-1);$('dopo').onclick=()=>vai(Math.round(meta)+1);vet.addEventListener('keydown',e=>{if(e.key==='ArrowRight')vai(meta+1);if(e.key==='ArrowLeft')vai(meta-1)});
-if(!calmo)setInterval(()=>{if(!giu&&!document.hidden&&scrollY<20&&performance.now()-mosso>4600)vai(meta+1)},300);
-addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('pieno',scrollY>vet.offsetTop+60);if(scrollY>20)mosso=performance.now()},{passive:true});
-new ResizeObserver(misura).observe(document.querySelector('main'));addEventListener('resize',misura);document.fonts?.ready.then(misura);misura();vai(0);accendi(0);setTimeout(()=>[1,2,3].forEach(accendi),1200);requestAnimationFrame(giro);{const[a,c]=location.hash.startsWith('#r-')?location.hash.slice(3).split('-c-'):[''],n=a.split('-');for(let i=0;i+1<n.length;i+=2){const v=RITI[n[i]]?.[4][n[i+1]];if(v)S.sel.set(n[i]+'-'+n[i+1],v)}if(S.sel.size){if(c&&TINTE[c]&&S.sel.has('1-1'))S.colore=+c;S.cat=+n[0];listino();history.replaceState(null,'',location.pathname);const va=()=>scrollTo({top:$('griglia').getBoundingClientRect().top+scrollY-90,behavior:'instant'});va();addEventListener('load',va,{once:true})}}disegna();
+const lascia=()=>{if(!giu)return;const g=giu;giu=null;if(!g.ok)return;vel=lim(-g.v,-6,6);const d=pos-g.p;vai(Math.abs(d)>.12||Math.abs(g.v)>.6?g.p+Math.sign(d||-g.v):g.p)};addEventListener('pointerup',lascia);addEventListener('pointercancel',()=>{if(giu?.ok)vai(giu.p);giu=null});
+$('prima').onclick=()=>vai(Math.round(meta)-1);$('dopo').onclick=()=>vai(Math.round(meta)+1);vet.addEventListener('keydown',e=>{if(e.key==='ArrowRight')vai(Math.round(meta)+1);if(e.key==='ArrowLeft')vai(Math.round(meta)-1)});
+// va avanti da sola; si ferma se stai per premere un pulsante o se ti muovi con la tastiera
+const sosta=matchMedia('(hover:hover)').matches?'.fare .btn:hover,:focus-visible':':focus-visible';
+if(!calmo)setInterval(()=>{if(!giu&&!document.hidden&&scrollY<20&&performance.now()-mosso>4600&&!vet.querySelector(sosta))vai(Math.round(meta)+1)},300);
+const scorre=()=>{const y=scrollY;testata.classList.toggle('pieno',y>60);$('barra').classList.toggle('alto',y<H*.55);if(y>20){mosso=performance.now();aggiorna()}};
+addEventListener('scroll',scorre,{passive:true});
+misura();listino();vai(0);clearTimeout(daFare);daFare=0;scorre();new ResizeObserver(misura).observe(document.querySelector('main'));addEventListener('resize',misura);document.fonts?.ready.then(misura);requestAnimationFrame(giro);
+// gli altri filmati si caricano uno alla volta, solo mentre sei fermo in alto
+const altri=[1,2,3],caricaAltri=()=>{if(scrollY<20)accendi(altri.shift());if(altri.length)setTimeout(caricaAltri,900)};setTimeout(caricaAltri,1200);
+// chi torna dalla prenotazione ritrova i trattamenti scelti
+{const[a,c]=location.hash.startsWith('#r-')?location.hash.slice(3).split('-c-'):[''],n=a.split('-');for(let i=0;i+1<n.length;i+=2){const v=RITI[n[i]]?.[4][n[i+1]];if(v)S.sel.set(n[i]+'-'+n[i+1],v)}if(S.sel.size){if(c&&TINTE[c]&&S.sel.has('1-1')){S.colore=+c;scegli(+c)}S.cat=+n[0];listino();history.replaceState(null,'',location.pathname+location.search);const va=()=>scrollTo({top:$('griglia').getBoundingClientRect().top+scrollY-85,behavior:'instant'});va();addEventListener('load',va,{once:true})}}
+disegna();
 }
 </script>
 </body>
