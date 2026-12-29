@@ -192,3 +192,8 @@ tr.entra{transform:translateX(-40px)}.tinte .entra{transform:scale(0)}.tinte .en
 /* niente spostamento di lato; casella scelta segnata da un cerchio pieno */
 main{position:relative;overflow-x:clip}
 #griglia button::after{inset:14px 14px auto auto;width:26px;height:26px;border:2px solid #fff;border-radius:50%;background:none;transform:none;box-shadow:none;transition:box-shadow .3s}#griglia button[aria-pressed=true]::after{box-shadow:inset 0 0 0 5px #fff}
+/* colata leggera: le strisce scivolano da sotto l'apertura */
+.vetrina{z-index:2}#cola{position:absolute;left:0;top:-1px;width:100%;height:0;z-index:1;pointer-events:none;--t:#a34e3f}#cola .cola{top:0;height:40px}
+#cola i{position:absolute;top:8px;border-radius:0 0 99px 99px;background:linear-gradient(90deg,transparent 24%,#ffffff66 24% 36%,transparent 36%) 0 0/100% calc(100% - 16px) no-repeat,var(--t);will-change:transform;transition:background-color .5s}
+#cola .cola{z-index:1}
+.vetrina{background:#a34e3f;transition:background-color .5s}
