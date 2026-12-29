@@ -7,11 +7,11 @@
 <meta name="description" content="Scegli i trattamenti, la persona, il giorno e l'ora. Il messaggio per prenotare si scrive da solo.">
 <meta name="theme-color" content="#04201c"><meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cg fill='%23f4b3bb'%3E%3Cpath d='M32 12q9 14 0 34-9-20 0-34z'/%3E%3Cpath d='M12 24q16 4 19 23Q13 42 12 24z'/%3E%3Cpath d='M52 24q-16 4-19 23 18-5 19-23z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="stile.css?v=8">
+<link rel="stylesheet" href="stile.css?v=9">
 </head>
 <body class="pren">
 <div class="avviso">Sito di esempio: centro, persone e prezzi sono inventati.</div>
-<header><a class="indietro" data-sito href="index.html#rituali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Torna al sito</a><a class="nome" data-sito href="index.html">Ninfea</a></header>
+<header><a class="indietro" data-sito href="index.html#griglia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Torna al sito</a><a class="nome" data-sito href="index.html">Ninfea</a></header>
 <div class="testa"><h1>Il tuo appuntamento</h1></div>
 <main><div class="piano"><div>
 <section class="passo" id="p-cosa"><h2>Cosa facciamo?</h2><div class="schede" id="schede"></div><div id="tratta"></div></section>
@@ -47,7 +47,7 @@ function disegna(){
  $('somma').innerHTML=`<div><dt>Quando</dt><dd>${q}${S.ora!==null?', '+hm(S.ora):''}</dd></div><div><dt>Con</dt><dd>${PERSONE[S.chi]}</dd></div>`+(n?`<div><dt>Durata</dt><dd>${dur(c.m)}</dd></div>${c.s?`<div><dt>Sconto 10%</dt><dd>−${eur(c.s)}</dd></div>`:''}<div class="tot"><dt>Totale</dt><dd>${eur(c.t)}</dd></div>`:'');
  $('fondoT').innerHTML=n?`<b>${eur(c.t)}</b>${n} ${n===1?'trattamento':'trattamenti'}`:'Il tuo rituale';
  const nome=$('nome').value.trim(),note=$('note').value.trim(),t=`Ciao Ninfea! ${nome?'Sono '+nome+', vorrei':'Vorrei'} prenotare:\n${S.sel.map(k=>'- '+voce(k)[0]+(k==='1-1'&&S.colore!==null?` (${TINTE[S.colore][0].toLowerCase()})`:'')).join('\n')}\nQuando: ${q}, ore ${S.ora===null?'':hm(S.ora)}\nCon: ${S.chi?PERSONE[S.chi]:'la prima libera'}\nDurata ${dur(c.m).trim()}, totale ${eur(c.t)}${note?'\nNote: '+note:''}`;
- for(const a of document.querySelectorAll('[data-sito]'))a.href='index.html'+(S.sel.length?indirizzo(S.sel,S.colore).replace('prenota.html',''):'#rituali');
+ for(const a of document.querySelectorAll('[data-sito]'))a.href='index.html'+(S.sel.length?indirizzo(S.sel,S.colore).replace('prenota.html',''):'#griglia');
  for(const a of document.querySelectorAll('[data-manda]')){const ok=n&&S.ora!==null;a.textContent=ok?'Prenota su WhatsApp':n?"Scegli l'ora":'Scegli un trattamento';a.href=ok?wa(t):n?'#p-ora':'#p-cosa';if(ok){a.target='_blank';a.rel='noopener'}else a.removeAttribute('target')}
  const ic=$('ics');ic.hidden=!(n&&S.ora!==null);if(!ic.hidden){const f=m=>`${D.getFullYear()}${z(D.getMonth()+1)}${z(D.getDate())}T${z(Math.floor(m/60))}${z(m%60)}00`;ic.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ninfea//IT','BEGIN:VEVENT','UID:'+f(S.ora)+'@ninfea','DTSTART:'+f(S.ora),'DTEND:'+f(S.ora+c.m),'SUMMARY:Ninfea (da confermare)','END:VEVENT','END:VCALENDAR'].join('\r\n'))}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)cambia(b.dataset.k);const a=e.target.closest('a[href^="#p-"]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView()}});

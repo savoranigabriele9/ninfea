@@ -14,17 +14,17 @@
 <meta property="og:url" content="https://savoranigabriele9.github.io/ninfea/"><meta property="og:image" content="https://savoranigabriele9.github.io/ninfea/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cpath fill='%23f4b3bb' d='M32 10q17 21 17 31a17 15 0 0 1-34 0q0-10 17-31z'/%3E%3C/svg%3E">
 <link rel="preload" href="font/serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stile.css?v=8">
+<link rel="stylesheet" href="stile.css?v=9">
 </head>
 <body>
 <div class="avviso">Sito di esempio: centro, persone e prezzi sono inventati.</div>
 <header><a href="#inizio">Ninfea</a>
-<nav id="voci" aria-label="Menu"><a href="#rituali">Trattamenti</a><a href="#smalto">Smalti</a><a href="#percorsi">Percorsi</a><a href="#buono">Buono regalo</a><a href="#metodo">Come lavoriamo</a><a href="#dove">Orari</a></nav>
+<nav id="voci" aria-label="Menu"><a href="#griglia">Trattamenti</a><a href="#smalto">Smalti</a><a href="#percorsi">Percorsi</a><a href="#buono">Buono regalo</a><a href="#metodo">Come lavoriamo</a><a href="#dove">Orari</a></nav>
 <a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><button id="menu" type="button" aria-expanded="false" aria-controls="voci"><i></i>Menu</button></header>
 <main>
 <section class="vetrina" id="inizio" aria-roledescription="carosello" aria-label="I nostri trattamenti"><div id="sfondi" aria-hidden="true"></div><div id="parole" aria-hidden="true"></div>
 <div class="detto"><h1 id="vT">Una pelle che respira</h1><p id="vF">Centro estetico su appuntamento, una persona alla volta.</p></div>
-<div class="fare"><b id="vE"></b><div class="fila"><a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><a class="btn vuoto" href="#rituali">Prezzi</a></div></div>
+<div class="fare"><b id="vE"></b><div class="fila"><a class="btn" data-prenota target="_blank" href="prenota.html">Prenota</a><a class="btn vuoto" href="#griglia">Prezzi</a></div></div>
 <div class="frecce"><button type="button" id="prima" aria-label="Trattamento precedente"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" id="dopo" aria-label="Trattamento successivo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></section>
 <div id="volo" aria-hidden="true"></div><div id="proiettore" aria-hidden="true"></div>
 <section class="sez" id="rituali"><div id="cola" aria-hidden="true"></div><div class="in"><h2>Scegli da dove iniziare</h2></div><div id="griglia" role="group" aria-label="Trattamenti"></div><div id="listino" aria-live="polite"></div></section>
@@ -109,7 +109,7 @@ $('sfondi').innerHTML=COLORI.map(c=>`<div style="--b:${c[1]};background:radial-g
 $('parole').innerHTML=PAROLE.map(p=>`<div>${[...p].map((l,k)=>`<span style="--k:${k}">${l}</span>`).join('')}</div>`).join('');
 $('volo').innerHTML=FOTO.map(()=>'<canvas width="720" height="720"></canvas>').join('');
 const SF=[...$('sfondi').children],PA=[...$('parole').children],VO=[...$('volo').children],CASE=[...$('griglia').querySelectorAll('img')];
-const DET=document.querySelector('.detto'),FAR=document.querySelector('.fare');let qs=0,yp=0,W=0,H=0,L=0,cy=0,pos=0,meta=0,vel=0,cur=-1,mx=0,my=0,sx=0,sy=0,giu=null,ult=performance.now(),mosso=ult,ca=[];
+const DET=document.querySelector('.detto'),FAR=document.querySelector('.fare');let primo=true,qs=0,W=0,H=0,L=0,cy=0,pos=0,meta=0,vel=0,cur=-1,mx=0,my=0,sx=0,sy=0,giu=null,ult=performance.now(),mosso=ult,ca=[];
 const misura=()=>{W=vet.clientWidth;H=vet.clientHeight;const tel=W<=940,y0=vet.getBoundingClientRect().top+scrollY;L=tel?Math.min(W*1.22,H*.66):Math.min(H*1.12,W*.66);cy=H*(tel?.415:.49);preparaCola();const v=$('volo').style;v.top=vet.offsetTop+'px';for(const i of VO)i.style.width=L+'px';const GR=$('griglia'),g=GR.getBoundingClientRect();ca=CASE.map(i=>{const w=i.offsetWidth;return{x:i.parentElement.offsetLeft+i.offsetLeft+w/2,y:g.top+scrollY-y0+i.parentElement.offsetTop-GR.offsetTop+i.offsetTop+w/2,w}})};
 // il film: colore sopra, trasparenza sotto; la scheda grafica li unisce
 const TINTA=[[.88,.59,.54],[.78,.12,.2],[.9,.58,.2],[.07,.33,.26]],ctx=VO.map(c=>c.getContext('2d')),film=[],gv=document.createElement('canvas');gv.width=gv.height=720;const gl=calmo?null:gv.getContext('webgl',{premultipliedAlpha:true,preserveDrawingBuffer:true});let lT,lZ;
@@ -121,9 +121,9 @@ const carico=f=>{try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYT
 // nella griglia un solo filmato contiene tutti e quattro i prodotti
 let gri=null,inVista=false;const MC=gl?CASE.map(im=>{const c=document.createElement('canvas');c.width=c.height=400;c.className='giro';im.after(c);return c.getContext('2d')}):[];
 if(gl)new IntersectionObserver(e=>{inVista=e[0].isIntersecting;if(inVista)gri??=nuovoFilm('video/griglia.mp4');else gri?.v.pause()},{rootMargin:'300px'}).observe($('griglia'));
-const giraGriglia=()=>{if(!gri||!inVista)return;avvia(gri);if(!pronto(gri)||!carico(gri))return;for(let i=0;i<N;i++)stampa(i,MC[i],400,[i%2*.5,(i>>1)*.5,.5]);if(!gri.va){gri.va=true;CASE.forEach(c=>c.classList.add('via'))}};
+const giraGriglia=i0=>{if(!gri||!inVista)return;const F=film[i0]?.v;if(!gri.insieme&&gri.v.readyState>0){gri.insieme=true;if(F&&!F.paused&&F.currentTime)try{gri.v.currentTime=(F.currentTime+.08)%4.8}catch{}}avvia(gri);if(!pronto(gri)||!carico(gri))return;for(let i=0;i<N;i++)stampa(i,MC[i],400,[i%2*.5,(i>>1)*.5,.5]);if(!gri.va){gri.va=true;CASE.forEach(c=>c.classList.add('via'))}};
 for(const ev of['touchend','click'])addEventListener(ev,()=>{for(const f of[...film,gri])if(f)f.p=0},{passive:true});
-let alterna=0;const proietta=(i,vista,corre)=>{const f=film[i];if(!f)return;if(!vista){if(!f.v.paused)f.v.pause();return}avvia(f);if(pronto(f)&&(!corre||(alterna^=1))&&carico(f)){stampa(i,ctx[i],720,[0,0,1]);f.va=true}};
+let fatica=.016,alterna=0;const proietta=(i,vista)=>{const f=film[i];if(!f)return;if(!vista){if(!f.v.paused)f.v.pause();return}avvia(f);if(pronto(f)&&(fatica<.021||qs===0||(alterna^=1))&&carico(f)){stampa(i,ctx[i],720,[0,0,1]);f.va=true}};
 // ===== colate: gocce che scendono dal bordo di una sezione =====
 const COL=Array.from({length:26},(_,k)=>{const q=n=>{const x=Math.sin(k*127.1+n*311.7)*43758.5;return x-Math.floor(x)};return{c:(k+.5+(q(1)-.5)*.5),r:.20+q(2)*.17,l:q(3)**1.5,v:.6+q(4)*.8}});
 const cola=(svg,W,alt,q,passo)=>{const n=Math.min(26,Math.ceil(W/passo));let d=`M0 -2V10`,g='';for(let k=0;k<n;k++){const o=COL[k],r=o.r*passo,c=o.c*W/n,L=10+r*1.2+alt*o.l*Math.min(1,q*o.v)+Math.sin(performance.now()/900+k)*2,f=r*.75;d+=`L${c-r-f} 10Q${c-r} 10 ${c-r} ${10+f}V${L}A${r} ${r} 0 0 0 ${c+r} ${L}V${10+f}Q${c+r} 10 ${c+r+f} 10`;if(L>10+f+r)g+=`M${c-r*.45} ${10+f}V${L}`}svg.children[0].setAttribute('d',d+`L${W} 10V-2Z`);svg.children[1].setAttribute('d',g)};
@@ -132,17 +132,17 @@ const preparaCola=()=>{if(colaW===W)return;colaW=W;const passo=W<941?52:78,alt=W
 const muoviCola=q=>{for(const o of strisce){const z=Math.round((Math.min(1,q*o.v)-1)*o.L*2)/2;if(z!==o.z){o.z=z;o.e.style.transform=`translate3d(0,${z}px,0)`}}};
 const testi=i=>{if(i===cur)return;cur=i;PA.forEach((e,k)=>e.classList.toggle('su',k===i));$('cola').style.setProperty('--t',COLORI[i][1]);vet.style.backgroundColor=COLORI[i][1];$('vT').textContent=FRASI[i][0];$('vF').textContent=FRASI[i][1];$('vE').textContent=minimo(i);document.querySelector('meta[name=theme-color]').content=COLORI[i][1];for(const e of vet.querySelectorAll('.detto,.fare')){e.classList.remove('cambia');void e.offsetWidth;e.classList.add('cambia')}S.cat=i;listino()};
 const vai=n=>{meta=n;mosso=performance.now();testi(mo(Math.round(n),N))};
-const giro=t=>{requestAnimationFrame(giro);const dt=Math.min(.04,(t-ult)/1000);ult=t;const y=scrollY,i0=mo(Math.round(meta),N),c=ca[i0],arrivo=Math.max(60,c.y-H*.62),q=lim(y/arrivo,0,1);if(y>arrivo+H*1.6){film.forEach(f=>f&&!f.v.paused&&f.v.pause());giraGriglia();return}qs+=(q-qs)*(calmo?1:1-Math.exp(-dt*11));if(Math.abs(q-qs)<.0008)qs=q;const corre=qs!==q||y!==yp;yp=y;muoviCola(lim(qs*arrivo/(H*.8),0,1));
- if(!giu){vel+=((meta-pos)*60-vel*13)*dt;pos+=vel*dt;if(calmo){pos=meta;vel=0}}
- sx+=(mx-sx)*Math.min(1,dt*5);sy+=(my-sy)*Math.min(1,dt*5);const e=qs*qs*(3-2*qs);
- const atterrato=qs>=1&&(!gl||!!gri?.va);if(qs>.9)giraGriglia();else if(gri&&!gri.v.paused)gri.v.pause();const vf=lim(1-qs*2.6,0,1);DET.style.opacity=FAR.style.opacity=vf;DET.style.visibility=FAR.style.visibility=vf?'':'hidden';
- for(let i=0;i<N;i++){const d=mo(i-pos+N/2,N)-N/2,v=Math.abs(d)<.98;PA[i].style.visibility=v?'':'hidden';const vis=v&&(i===i0?!atterrato:qs<.02);VO[i].style.visibility=vis?'':'hidden';if(gl)proietta(i,vis,corre);CASE[i].parentElement.classList.toggle('attesa',i===i0&&!atterrato);SF[i].style.opacity=lim(1.5-Math.abs(d)*2,0,1);SF[i].style.zIndex=Math.abs(d)<.5?1:0;if(!v)continue;
-  const a=calmo?0:t/1000+i*2,k=i===i0?e:0,gx=W/2+d*W*(W<941?1.2:.95)+sx*26,gy=cy+Math.sin(a)*9+sy*16,s=(1-Math.abs(d)*.2)*(1-k)+c.w/L*k;
+const giro=t=>{requestAnimationFrame(giro);const dt=Math.min(.04,(t-ult)/1000);ult=t;fatica+=(dt-fatica)*.08;const y=scrollY,i0=mo(Math.round(meta),N),c=ca[i0],arrivo=Math.max(60,c.y-H*.62),q=lim(y/arrivo,0,1);if(y>arrivo+H*1.6){film.forEach(f=>f&&!f.v.paused&&f.v.pause());giraGriglia();return}if(primo){primo=false;qs=q}qs+=(q-qs)*(calmo?1:1-Math.exp(-dt*(12+26*Math.abs(q-qs)+(q>=1?6:0))));if(Math.abs(q-qs)<.0008)qs=q;muoviCola(lim(qs*arrivo/(H*.8),0,1));
+ if(!giu?.ok){vel+=((meta-pos)*60-vel*13)*dt;pos+=vel*dt;if(calmo){pos=meta;vel=0}}
+ sx+=(mx-sx)*Math.min(1,dt*5);sy+=(my-sy)*Math.min(1,dt*5);const e=qs*qs*(3-2*qs),liscio=(a,b)=>{const v=lim((qs-a)/(b-a),0,1);return v*v*(3-2*v)},via=liscio(0,.5),entra=liscio(.7,1),stringi=liscio(0,.82),lato=Math.max(c.x,W*(W<941?.76:.49));
+ const atterrato=qs>=1&&(!gl||!!gri?.va);if(qs>.86)giraGriglia(i0);else if(gri){if(!gri.v.paused)gri.v.pause();gri.insieme=false}const vf=lim(1-qs*2.6,0,1);DET.style.opacity=FAR.style.opacity=vf;DET.style.visibility=FAR.style.visibility=vf?'':'hidden';
+ for(let i=0;i<N;i++){const d=mo(i-pos+N/2,N)-N/2,v=Math.abs(d)<.98;PA[i].style.visibility=v?'':'hidden';const vis=v&&(i===i0?!atterrato:qs<.02);VO[i].style.visibility=vis?'':'hidden';if(gl)proietta(i,vis);CASE[i].parentElement.classList.toggle('attesa',i===i0&&!atterrato);SF[i].style.opacity=lim(1.5-Math.abs(d)*2,0,1);SF[i].style.zIndex=Math.abs(d)<.5?1:0;if(!v)continue;
+  const a=calmo?0:t/1000+i*2,k=i===i0?e:0,gx=W/2+d*W*(W<941?1.2:.95)+sx*26,gy=cy+Math.sin(a)*9+sy*16,z=i===i0?stringi:0,s=(1-Math.abs(d)*.2)*(1-z)+c.w/L*z,px=i===i0?(gx+(lato-gx)*via)*(1-entra)+c.x*entra:gx;
   PA[i].style.opacity=lim(1.2-Math.abs(d)*2,0,1);PA[i].style.transform=`translate(${d*W*.25-sx*14}px,${qs*arrivo*.25}px)`;
-  VO[i].style.transform=`translate(${gx*(1-k)+c.x*k-L/2}px,${gy*(1-k)+c.y*k-L/2}px) rotate(${(d*28+lim(vel,-4,4)*1.5+Math.sin(a*.6)*1.3)*(1-k)+Math.sin(k*Math.PI)*-14}deg) scale(${s})`}};
-vet.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')||scrollY>40)return;giu={x:e.clientX,u:e.clientX,t:e.timeStamp,p:pos,v:0}});
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&W>940){mx=e.clientX/W*2-1;my=e.clientY/H*2-1}if(!giu)return;giu.v=(e.clientX-giu.u)/W/Math.max(.004,(e.timeStamp-giu.t)/1000);giu.u=e.clientX;giu.t=e.timeStamp;pos=giu.p-(e.clientX-giu.x)/W*1.05},{passive:true});
-const lascia=()=>{if(!giu)return;const g=giu;giu=null;vel=-g.v;const d=pos-g.p,b=Math.round(g.p);vai(Math.abs(d)>.12||Math.abs(g.v)>.6?b+Math.sign(d||-g.v):b)};addEventListener('pointerup',lascia);addEventListener('pointercancel',lascia);
+  VO[i].style.transform=`translate(${px-L/2}px,${gy*(1-k)+c.y*k-L/2}px) rotate(${(d*28+lim(vel,-4,4)*1.5+Math.sin(a*.6)*1.3)*(1-k)+Math.sin(k*Math.PI)*12}deg) scale(${s})`}};
+vet.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')||scrollY>40)return;giu={x:e.clientX,y:e.clientY,u:e.clientX,t:e.timeStamp,p:Math.round(meta),v:0,ok:e.pointerType==='mouse'}});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&W>940){mx=e.clientX/W*2-1;my=e.clientY/H*2-1}if(!giu)return;if(!giu.ok){const ax=Math.abs(e.clientX-giu.x),ay=Math.abs(e.clientY-giu.y);if(ay>10&&ay>=ax){giu=null;return}if(ax<10)return;giu.ok=true;giu.x=giu.u=e.clientX;giu.t=e.timeStamp;return}giu.v=(e.clientX-giu.u)/W/Math.max(.004,(e.timeStamp-giu.t)/1000);giu.u=e.clientX;giu.t=e.timeStamp;pos=giu.p-(e.clientX-giu.x)/W*1.05},{passive:true});
+const lascia=()=>{if(!giu)return;const g=giu;giu=null;if(!g.ok)return;vel=-g.v;const d=pos-g.p,b=Math.round(g.p);vai(Math.abs(d)>.12||Math.abs(g.v)>.6?b+Math.sign(d||-g.v):b)};addEventListener('pointerup',lascia);addEventListener('pointercancel',()=>{if(giu?.ok)vai(giu.p);giu=null});
 $('prima').onclick=()=>vai(Math.round(meta)-1);$('dopo').onclick=()=>vai(Math.round(meta)+1);vet.addEventListener('keydown',e=>{if(e.key==='ArrowRight')vai(meta+1);if(e.key==='ArrowLeft')vai(meta-1)});
 if(!calmo)setInterval(()=>{if(!giu&&!document.hidden&&scrollY<20&&performance.now()-mosso>4600)vai(meta+1)},300);
 addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('pieno',scrollY>vet.offsetTop+60);if(scrollY>20)mosso=performance.now()},{passive:true});
