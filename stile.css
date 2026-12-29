@@ -106,11 +106,12 @@ header{background:none;margin-bottom:-74px;transition:background .3s}header.pien
 /* smalto */
 #smalto{background:#dcd1cc;padding:0}
 #smalto .in{max-width:none;display:grid;align-items:center}
-#smalto canvas{width:100%;height:auto;aspect-ratio:4/5;margin-inline:auto}
+.vetro{position:relative;overflow:hidden;overflow:clip}.vetro canvas{display:block;width:100%;height:auto;aspect-ratio:4/5}
 #smalto .testo{display:grid;gap:26px;padding:clamp(56px,7vw,110px) var(--g)}
 /* la foto sfuma nello sfondo, senza bordo */
-@media(min-width:860px){#smalto .in{grid-template-columns:1fr 1.1fr}#smalto canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}}
-@media(max-width:859px){#smalto .testo{padding-bottom:10px}#smalto canvas{-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}}
+@media(min-width:860px){#smalto .in{grid-template-columns:1fr 1.1fr}.vetro{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}}
+/* telefono: la boccetta sta sopra i colori, cosi' il cambio si vede mentre tocchi */
+@media(max-width:859px){#smalto .in{gap:14px;padding:26px 0 56px}#smalto .testo{display:contents}#smalto .testo>*{order:3;margin:0 var(--g)}#smalto .testo>h2,#smalto .testo>p{order:1}#smalto .testo>p{margin-top:-6px}.vetro{order:2;-webkit-mask-image:linear-gradient(transparent,#000 10% 90%,transparent);mask-image:linear-gradient(transparent,#000 10% 90%,transparent)}.vetro canvas{aspect-ratio:4/3;object-fit:cover;object-position:50% 27%}}
 .tinte{display:flex;flex-wrap:wrap;gap:12px}
 .tinte button{width:clamp(54px,5vw,76px);height:clamp(54px,5vw,76px);border-radius:50%;border:4px solid #dcd1cc;outline:1px solid #0b292555;cursor:pointer;padding:0}
 .tinte button[aria-pressed=true]{outline:3px solid var(--ink)}
@@ -195,7 +196,7 @@ main{position:relative;overflow-x:clip}
 /* sotto il testo il colore diventa pieno, per leggere bene */
 #sfondi div::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,var(--b) 58%)}
 /* lo smalto che copre la sezione */
-#smalto{position:relative;overflow:hidden;overflow:clip}#tenda{position:absolute;inset:0;z-index:4;background:var(--t);transform:translateY(calc(-100% - 260px));pointer-events:none}#tenda .cola{top:calc(100% - 10px)}
+#smalto{position:relative;overflow:hidden;overflow:clip}#vecchia,#tenda{position:absolute;visibility:hidden;pointer-events:none}#vecchia{inset:0}#tenda{z-index:2;left:0;right:0;top:0;height:42%;background:linear-gradient(transparent,var(--t) 62%)}#tenda .cola{top:calc(100% - 10px)}#tenda .cola path{transition:none}
 #parole span{opacity:0;transform:translateY(38%) scaleY(1.5);transform-origin:50% 100%}#parole .su span{opacity:1;transform:none;transition:opacity .6s calc(var(--k)*70ms),transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--k)*70ms)}
 /* titoli che salgono parola per parola: il margine lascia spazio alle code di g, p, q */
 .par{display:inline-block;overflow:hidden;overflow:clip;vertical-align:bottom;padding:.12em .08em .26em;margin:-.12em -.08em -.26em}.par>span{display:inline-block}.sale .par>span{transform:translateY(140%) rotate(5deg);transform-origin:0 100%}.sale.visto .par>span{transform:none;transition:transform 1s cubic-bezier(.16,1,.3,1) calc(var(--k)*75ms)}
@@ -211,3 +212,5 @@ main{position:relative;overflow-x:clip}
 .pren header .nome{font:400 32px/1 Ninfeo,Georgia,serif;letter-spacing:-.02em;text-decoration:none;color:#fff}.pren .conto{top:96px}.pren .passo{scroll-margin-top:90px}
 .pren .nota{margin:0 0 14px;padding:14px 18px;border-radius:10px;background:var(--velo);font-weight:500}
 .nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* sul telefono i colori sono subito tutti visibili */
+@media(max-width:859px){.tinte .entra{opacity:1;transform:none}}

@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://savoranigabriele9.github.io/ninfea/"><meta property="og:image" content="https://savoranigabriele9.github.io/ninfea/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cpath fill='%23f4b3bb' d='M32 10q17 21 17 31a17 15 0 0 1-34 0q0-10 17-31z'/%3E%3C/svg%3E">
 <link rel="preload" href="font/serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/sans400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/viso.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="stile.css?v=10">
+<link rel="stylesheet" href="stile.css?v=11">
 </head>
 <body>
 <div class="avviso">Sito di esempio: centro, persone e prezzi sono inventati.</div>
@@ -29,7 +29,7 @@
 <div id="volo" aria-hidden="true"></div><div id="proiettore" aria-hidden="true"></div>
 <section class="sez" id="rituali"><div id="cola" aria-hidden="true"></div><div class="in"><h2>Scegli da dove iniziare</h2></div><div id="griglia" role="group" aria-label="Trattamenti"></div><div id="listino"></div></section>
 <section id="consiglio"><video muted loop playsinline preload="none" poster="video/cera.jpg" src="video/cera.mp4" aria-label="Cera al miele che cola dalla spatola"></video><div class="in" id="quiz"></div></section>
-<section class="sez" id="smalto"><div id="tenda" aria-hidden="true"><svg class="cola"><path/><path class="luce"/></svg></div><div class="in"><div class="testo"><h2>Di che colore ti senti?</h2><p>Tocca una tinta e guardala dal vero. Se ti convince la teniamo pronta per te.</p><div class="tinte" id="tinte" role="group" aria-label="Colori dello smalto"></div><div id="tinta" aria-live="polite"></div><div><button class="btn" id="tieni" type="button">Aggiungi questo colore</button></div></div><canvas id="boccetta" width="960" height="1200" role="img" aria-label="Boccetta di smalto nel colore scelto"></canvas></div></section>
+<section class="sez" id="smalto"><div class="in"><div class="testo"><h2>Di che colore ti senti?</h2><p>Tocca una tinta e guardala dal vero. Se ti convince la teniamo pronta per te.</p><div class="tinte" id="tinte" role="group" aria-label="Colori dello smalto"></div><div id="tinta" aria-live="polite"></div><div><button class="btn" id="tieni" type="button">Aggiungi questo colore</button></div></div><div class="vetro"><canvas id="boccetta" width="960" height="1200" role="img" aria-label="Boccetta di smalto nel colore scelto"></canvas><canvas id="vecchia" width="960" height="1200" aria-hidden="true"></canvas><div id="tenda" aria-hidden="true"><svg class="cola"><path/><path class="luce"/></svg></div></div></div></section>
 <section class="pacchi" id="percorsi" aria-label="Percorsi"></section>
 <section class="sez" id="buono"><div class="in"><div class="testo"><h2>Un regalo che profuma di calma</h2><p>Scrivi i nomi e guarda il buono prendere forma. Poi lo scarichi, o ce lo mandi e lo prepariamo stampato.</p>
 <div class="importi" id="importi" role="group" aria-label="Valore del buono"></div><label for="per">Per<input id="per" maxlength="24" value="Marta" autocomplete="off"></label><label for="da">Da<input id="da" maxlength="24" value="Le tue amiche" autocomplete="off"></label><label for="dedica">Dedica<input id="dedica" maxlength="46" value="Un'ora solo per te" autocomplete="off"></label>
@@ -80,9 +80,13 @@ const tingi=()=>{if(!ZB)return;const h=TINTE[S.tinta][1],col=[1,3,5].map(i=>LIN[
 const preparaB=async()=>{const im=await Promise.all(['mani-neutra.webp','mani-maschera.png','mani-nera.webp'].map(f=>carica('img/'+f))),t=document.createElement('canvas'),x=t.getContext('2d',{willReadFrequently:true}),P=[];t.width=960;t.height=1200;for(const i of im){await respiro();x.drawImage(i,0,0,960,1200);P.push(x.getImageData(0,0,960,1200).data)}await respiro();const[a,m,n]=P;let q=0;for(let i=0;i<m.length;i+=4)if(m[i]>2)q++;
  const dove=new Uint32Array(q),K=new Float32Array(q),B=new Float32Array(q*3),D=new Float32Array(q*3);for(let i=0,j=0;i<m.length;i+=4)if(m[i]>2){dove[j]=i;K[j]=m[i]/255;for(let c=0;c<3;c++){const b=LIN[n[i+c]];B[j*3+c]=b;D[j*3+c]=Math.max(0,LIN[a[i+c]]-b)}j++}await respiro();ZB={a,out:new ImageData(new Uint8ClampedArray(a),960,1200),dove,K,B,D};tingi()};
 $('tinte').innerHTML=TINTE.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${t[0]}" style="background:${t[1]}"></button>`).join('');
-const mettiT=i=>{S.tinta=i;$('tinta').textContent=TINTE[i][0];tingi()};let giroT=0;
-// il colore scelto cola su tutta la sezione e scopre la boccetta nuova
-const scegli=i=>{for(const b of $('tinte').children)b.setAttribute('aria-pressed',+b.dataset.i===i);const t=$('tenda');if(calmo||!t.animate||!ZB){mettiT(i);return}const k=++giroT;t.getAnimations().forEach(a=>a.cancel());t.style.setProperty('--t',TINTE[i][1]);const w=t.clientWidth;cola(t.firstElementChild,w,w<941?130:220,w<941?52:78);t.animate([{transform:'translateY(calc(-100% - 260px))'},{transform:'none'}],{duration:620,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=()=>{if(k!==giroT)return;mettiT(i);t.animate([{transform:'none'},{transform:'translateY(101%)'}],{duration:760,delay:90,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'})}};
+// il colore scelto vale subito; sulla foto lo smalto cade una volta sola e dietro di se' lascia la boccetta nuova
+const scegli=i=>{const uguale=i===S.tinta&&ZB;S.tinta=i;$('tinta').textContent=TINTE[i][0];for(const b of $('tinte').children)b.setAttribute('aria-pressed',+b.dataset.i===i);
+ const t=$('tenda'),v=$("vecchia");if(uguale)return;if(calmo||!t.animate||!ZB){tingi();return}
+ for(const e of[t,v])e.getAnimations().forEach(a=>a.cancel());v.getContext('2d').drawImage($('boccetta'),0,0);tingi();t.style.setProperty('--t',TINTE[i][1]);
+ const H=t.parentElement.clientHeight,h=t.offsetHeight,su=-h-120,o={duration:900,easing:'cubic-bezier(.45,.05,.6,.95)'};cola(t.firstElementChild,t.clientWidth,80,48);
+ t.style.visibility=v.style.visibility='visible';t.animate([{transform:`translateY(${su}px)`},{transform:`translateY(${H}px)`}],o).onfinish=()=>{t.style.visibility=v.style.visibility=''};
+ v.animate([{clipPath:`inset(${su+h*.8}px 0 0 0)`},{clipPath:`inset(${H+h*.8}px 0 0 0)`}],{...o,fill:'forwards'})};
 $('tinte').addEventListener('click',e=>{const b=e.target.closest('button');if(b)scegli(+b.dataset.i)});
 $('tieni').addEventListener('click',()=>{S.colore=S.tinta;S.sel.set('1-1',RITI[1][4][1]);disegna();$('tieni').textContent='Aggiunto al rituale';setTimeout(()=>$('tieni').textContent='Aggiungi questo colore',2200)});
 new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();preparaB().catch(()=>{})},{rootMargin:'350px'}).observe($('smalto'));
