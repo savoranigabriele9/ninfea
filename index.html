@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://savoranigabriele9.github.io/ninfea/"><meta property="og:image" content="https://savoranigabriele9.github.io/ninfea/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cpath fill='%23f4b3bb' d='M32 10q17 21 17 31a17 15 0 0 1-34 0q0-10 17-31z'/%3E%3C/svg%3E">
 <link rel="preload" href="font/serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stile.css?v=6">
+<link rel="stylesheet" href="stile.css?v=7">
 </head>
 <body>
 <div class="avviso">Sito di esempio: centro, persone e prezzi sono inventati.</div>
@@ -110,7 +110,7 @@ $('parole').innerHTML=PAROLE.map(p=>`<div>${[...p].map((l,k)=>`<span style="--k:
 $('volo').innerHTML=FOTO.map(()=>'<canvas width="720" height="720"></canvas>').join('');
 const SF=[...$('sfondi').children],PA=[...$('parole').children],VO=[...$('volo').children],CASE=[...$('griglia').querySelectorAll('img')];
 const DET=document.querySelector('.detto'),FAR=document.querySelector('.fare');let W=0,H=0,L=0,cy=0,pos=0,meta=0,vel=0,cur=-1,mx=0,my=0,sx=0,sy=0,giu=null,ult=performance.now(),mosso=ult,ca=[];
-const misura=()=>{W=vet.clientWidth;H=vet.clientHeight;const tel=W<=940,y0=vet.getBoundingClientRect().top+scrollY;L=tel?Math.min(W*1.22,H*.66):Math.min(H*1.12,W*.66);cy=H*(tel?.415:.49);const v=$('volo').style;v.top=y0+'px';for(const i of VO)i.style.width=L+'px';const GR=$('griglia'),g=GR.getBoundingClientRect();ca=CASE.map(i=>{const w=i.offsetWidth;return{x:i.parentElement.offsetLeft+i.offsetLeft+w/2,y:g.top+scrollY-y0+i.parentElement.offsetTop-GR.offsetTop+i.offsetTop+w/2,w}})};
+const misura=()=>{W=vet.clientWidth;H=vet.clientHeight;const tel=W<=940,y0=vet.getBoundingClientRect().top+scrollY;L=tel?Math.min(W*1.22,H*.66):Math.min(H*1.12,W*.66);cy=H*(tel?.415:.49);const v=$('volo').style;v.top=vet.offsetTop+'px';for(const i of VO)i.style.width=L+'px';const GR=$('griglia'),g=GR.getBoundingClientRect();ca=CASE.map(i=>{const w=i.offsetWidth;return{x:i.parentElement.offsetLeft+i.offsetLeft+w/2,y:g.top+scrollY-y0+i.parentElement.offsetTop-GR.offsetTop+i.offsetTop+w/2,w}})};
 // il film: colore sopra, trasparenza sotto; la scheda grafica li unisce
 const TINTA=[[.88,.59,.54],[.78,.12,.2],[.9,.58,.2],[.07,.33,.26]],ctx=VO.map(c=>c.getContext('2d')),film=[],gv=document.createElement('canvas');gv.width=gv.height=720;const gl=calmo?null:gv.getContext('webgl',{premultipliedAlpha:true,preserveDrawingBuffer:true});let lT,lZ;
 FOTO.forEach((f,i)=>{const m=new Image;m.onload=()=>{if(!film[i]?.va)ctx[i].drawImage(m,0,0,720,720)};m.src=`img/${f}.webp`});
