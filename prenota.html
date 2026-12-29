@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="stile.css">
 </head>
 <body class="pren">
-<div class="avviso">Sito di esempio: centro, persone, indirizzo e prezzi sono inventati.</div>
-<header><a href="index.html">Ninfea</a><a class="btn vuoto" href="index.html">Torna al sito</a></header>
+<div class="avviso">Sito di esempio: centro, persone e prezzi sono inventati.</div>
+<header><a class="indietro" data-sito href="index.html#rituali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Torna al sito</a><a class="nome" data-sito href="index.html">Ninfea</a></header>
 <div class="testa"><h1>Il tuo appuntamento</h1></div>
 <main><div class="piano"><div>
 <section class="passo" id="p-cosa"><h2>Cosa facciamo?</h2><div class="schede" id="schede"></div><div id="tratta"></div></section>
@@ -27,7 +27,7 @@
 <script>
 {
 const S={sel:[],chi:0,giorno:0,ora:null,colore:null,scheda:0},G=[];
-{const d=new Date();d.setHours(0,0,0,0);while(G.length<12){d.setDate(d.getDate()+1);if(ORARI[d.getDay()])G.push(new Date(d))}}
+{const d=new Date();d.setHours(0,0,0,0);while(G.length<12){d.setDate(d.getDate()+1);if(ORARI[d.getDay()]&&!['1-1','6-1','25-4','1-5','2-6','15-8','1-11','8-12','25-12','26-12'].includes(d.getDate()+'-'+(d.getMonth()+1)))G.push(new Date(d))}}
 // quello che hai scelto nel sito arriva con il collegamento
 {const[a,c]=location.hash.replace(/^#r-/,'').split('-c-'),n=(a||'').split('-');for(let i=0;i+1<n.length;i+=2){const k=n[i]+'-'+n[i+1];if(RITI[n[i]]?.[4][n[i+1]]&&!S.sel.includes(k))S.sel.push(k)}if(c&&TINTE[c]&&S.sel.includes('1-1'))S.colore=+c;if(S.sel.length)S.scheda=+S.sel[0][0]}
 const voce=k=>{const[i,j]=k.split('-');return RITI[i][4][j]},hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),z=v=>String(v).padStart(2,'0');
@@ -47,6 +47,7 @@ function disegna(){
  $('somma').innerHTML=`<div><dt>Quando</dt><dd>${q}${S.ora!==null?', '+hm(S.ora):''}</dd></div><div><dt>Con</dt><dd>${PERSONE[S.chi]}</dd></div>`+(n?`<div><dt>Durata</dt><dd>${dur(c.m)}</dd></div>${c.s?`<div><dt>Sconto 10%</dt><dd>−${eur(c.s)}</dd></div>`:''}<div class="tot"><dt>Totale</dt><dd>${eur(c.t)}</dd></div>`:'');
  $('fondoT').innerHTML=n?`<b>${eur(c.t)}</b>${n} ${n===1?'trattamento':'trattamenti'}`:'Il tuo rituale';
  const nome=$('nome').value.trim(),note=$('note').value.trim(),t=`Ciao Ninfea! ${nome?'Sono '+nome+', vorrei':'Vorrei'} prenotare:\n${S.sel.map(k=>'- '+voce(k)[0]+(k==='1-1'&&S.colore!==null?` (${TINTE[S.colore][0].toLowerCase()})`:'')).join('\n')}\nQuando: ${q}, ore ${S.ora===null?'':hm(S.ora)}\nCon: ${S.chi?PERSONE[S.chi]:'la prima libera'}\nDurata ${dur(c.m).trim()}, totale ${eur(c.t)}${note?'\nNote: '+note:''}`;
+ for(const a of document.querySelectorAll('[data-sito]'))a.href='index.html'+(S.sel.length?indirizzo(S.sel,S.colore).replace('prenota.html',''):'#rituali');
  for(const a of document.querySelectorAll('[data-manda]')){const ok=n&&S.ora!==null;a.textContent=ok?'Prenota su WhatsApp':n?"Scegli l'ora":'Scegli un trattamento';a.href=ok?wa(t):n?'#p-ora':'#p-cosa';if(ok){a.target='_blank';a.rel='noopener'}else a.removeAttribute('target')}
  const ic=$('ics');ic.hidden=!(n&&S.ora!==null);if(!ic.hidden){const f=m=>`${D.getFullYear()}${z(D.getMonth()+1)}${z(D.getDate())}T${z(Math.floor(m/60))}${z(m%60)}00`;ic.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ninfea//IT','BEGIN:VEVENT','UID:'+f(S.ora)+'@ninfea','DTSTART:'+f(S.ora),'DTEND:'+f(S.ora+c.m),'SUMMARY:Ninfea (da confermare)','END:VEVENT','END:VCALENDAR'].join('\r\n'))}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)cambia(b.dataset.k);const a=e.target.closest('a[href^="#p-"]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView()}});
