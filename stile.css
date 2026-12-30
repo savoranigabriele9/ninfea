@@ -99,6 +99,9 @@ header{background:none;margin-bottom:-74px;transition:background .3s}header.pien
 /* percorsi */
 .pacchi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 .pacchi article{display:grid;gap:22px;align-content:start;padding:clamp(48px,5vw,88px) clamp(20px,3vw,56px)}
+/* titoli, elenchi, prezzi e pulsanti sempre alla stessa altezza; il -1 toglie il filo bianco sopra */
+#percorsi{position:relative;margin-top:-1px}@supports(grid-template-rows:subgrid){.pacchi article{grid-row:span 7;grid-template-rows:subgrid;align-content:stretch;row-gap:0}.pacchi ol{display:contents}.pacchi h3{margin-bottom:22px}.pacchi .cifra{margin:22px 0}}
+@media(min-width:660px) and (max-width:989px){.pacchi article:last-child{grid-column:1/-1}}
 .pacchi h3{font-size:clamp(44px,4.6vw,78px)}
 .pacchi ol{margin:0;padding:0;list-style:none}.pacchi li{border-top:1px solid;border-top-color:color-mix(in srgb,currentColor 35%,transparent);padding:12px 0}
 .pacchi .cifra{font:400 clamp(48px,4.8vw,80px)/1 Ninfeo,Georgia,serif;letter-spacing:-.02em}

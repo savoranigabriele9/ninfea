@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://savoranigabriele9.github.io/ninfea/"><meta property="og:image" content="https://savoranigabriele9.github.io/ninfea/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304201c'/%3E%3Cpath fill='%23f4b3bb' d='M32 10q17 21 17 31a17 15 0 0 1-34 0q0-10 17-31z'/%3E%3C/svg%3E">
 <link rel="preload" href="font/serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/sans400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/viso.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="stile.css?v=11">
+<link rel="stylesheet" href="stile.css?v=12">
 </head>
 <body>
 <div class="avviso">Sito di esempio: centro, persone e prezzi sono inventati.</div>
@@ -54,7 +54,7 @@ const listino=()=>{const i=S.cat,r=RITI[i],q=$('listino');q.style.setProperty('-
 $('griglia').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=+b.dataset.cat;listino();const y=$('listino').getBoundingClientRect();if(y.top>innerHeight*.72)scrollTo({top:scrollY+y.top-innerHeight*.35,behavior:calmo?'auto':'smooth'})});
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,occhioV=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting&&!calmo)e.target.play().catch(()=>{});else e.target.pause()}),{rootMargin:'15%'});document.querySelectorAll('video').forEach(v=>occhioV.observe(v));
 // ===== percorsi =====
-const PACCHI=[['Sposa','#0b2925','#fff',['Otto settimane prima, analisi della pelle','Tre rituali viso','Prova dello smalto','Il giorno prima: mani, piedi e massaggio'],290],['Pelle nuova','#f4b3bb','#0b2925',['Un incontro ogni due settimane','Quattro trattamenti viso','Scheda con i consigli per casa','Un controllo dopo un mese'],190],['Mani sempre pronte','#e2b27c','#331a04',['Un semipermanente ogni tre settimane','Quattro appuntamenti già fissati','Una riparazione compresa','Il colore lo cambi quando vuoi'],120]];
+const PACCHI=[['Sposa','#0b2925','#fff',['Otto settimane prima, analisi della pelle','Tre rituali viso','Prova dello smalto','Il giorno prima: mani, piedi e massaggio'],290],['Pelle nuova','#f4b3bb','#0b2925',['Un incontro ogni due settimane','Quattro trattamenti viso','Scheda con i consigli per casa','Un controllo dopo un mese'],190],['Mani pronte','#e2b27c','#331a04',['Un semipermanente ogni tre settimane','Quattro appuntamenti già fissati','Una riparazione compresa','Il colore lo cambi quando vuoi'],120]];
 $('percorsi').innerHTML=PACCHI.map(p=>`<article style="background:${p[1]};color:${p[2]}"><h3>${p[0]}</h3><ol>${p[3].map(x=>`<li>${x}</li>`).join('')}</ol><div class="cifra">${eur(p[4])}</div><div><a class="btn vuoto" target="_blank" rel="noopener" href="${wa(`Ciao Ninfea! Vorrei informazioni sul percorso ${p[0]} (${eur(p[4])}).`)}">Chiedi informazioni</a></div></article>`).join('');
 // ===== rituale =====
 const conti=()=>contoDi(S.sel.values());
